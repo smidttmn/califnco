@@ -1324,3 +1324,9 @@ main,
     transform: none;
   }
 }
+
+
+/* Photorealistic product/hero images */
+.product__art { position: relative; aspect-ratio: 280/190; overflow: hidden; border-radius: 14px; }
+.product__img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero__img { object-fit: cover; width: 100%; height: 100%; border-radius: 18px; }
