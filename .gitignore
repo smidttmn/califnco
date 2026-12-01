@@ -1,0 +1,10 @@
+node_modules/
+*.log
+.env
+build/
+.dart_tool/
+*.apk
+__pycache__/
+.qwen/tmp/
+*.keystore
+docs/screenshots/*.png
