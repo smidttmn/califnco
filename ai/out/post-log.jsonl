@@ -1,2 +1,6 @@
 {"ts":"2026-12-01T19:49:38.392Z","status":"pick","message":"AquaCarb Carbon Block Filter","product":"aquacarb-block"}
 {"ts":"2026-12-01T19:49:48.965Z","status":"error","message":"fetch failed"}
+{"ts":"2026-12-01T21:27:25.490Z","status":"pick","message":"AquaCarb Carbon Block Filter","product":"aquacarb-block"}
+{"ts":"2026-12-01T21:27:31.158Z","status":"image","message":"/home/smidt/califnco/ai/out/post_1796160451158.jpg"}
+{"ts":"2026-12-01T21:27:36.931Z","status":"caption","message":"Better-tasting water starts here 💧 The AquaCarb Carbon Block Filter helps reduc…"}
+{"ts":"2026-12-01T21:27:36.931Z","status":"publish","message":"demo","result":{"mode":"demo","caption":"Better-tasting water starts here 💧 The AquaCarb Carbon Block Filter helps reduce chlorine and VOCs for a cleaner, fresher sip at home. #waterpurifier #cleanwater #califnco #rofilters #homedecor #healthyliving #water","image":"/home/smidt/califnco/ai/out/post_1796160451158.jpg","status":"demo","note":"Ready to publish when META_ACCESS_TOKEN + IG_USER_ID are set"}}
