@@ -10,3 +10,4 @@ __pycache__/
 docs/screenshots/*.png
 server/firebase-service-account.json
 android/debug.keystore
+docs/*-source.zip
