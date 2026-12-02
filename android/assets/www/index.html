@@ -7,27 +7,60 @@
 <title>Califnco</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Outfit:wght@300;400;500;600;700&display=swap">
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-<header class="topbar">
-  <div class="brand" onclick="location.protocol==='file:' ? go('catalog') : location.href='/'" role="button" tabindex="0" title="Califnco — на главную">
-    <span class="brand__mark" aria-hidden="true">
-      <svg viewBox="0 0 32 32" width="28" height="28"><path d="M16 2C16 2 6 13.5 6 20a10 10 0 0 0 20 0c0-6.5-10-18-10-18z" fill="#21C0CE"/><path d="M12 20a4 4 0 0 0 4 4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+
+<!-- ===== APP BAR (native-style top bar) ===== -->
+<header class="appbar">
+  <button class="iconbtn" id="burger" onclick="toggleMenu(true)" aria-label="Menu">
+    <svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <div class="appbar__brand" onclick="go('catalog')">
+    <span class="appbar__logo" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="26" height="26"><path d="M16 2C16 2 6 13.5 6 20a10 10 0 0 0 20 0c0-6.5-10-18-10-18z" fill="#21C0CE"/><path d="M12 20a4 4 0 0 0 4 4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
     </span>
-    <span id="brand-name" class="brand__name">Califnco</span>
+    <span class="appbar__name">Califnco</span>
   </div>
-  <nav id="nav" class="topnav"></nav>
-  <div class="top-actions">
-    <select id="lang-switch" class="lang-switch" onchange="I18N.set(this.value)" aria-label="Language">
-      <option value="en">EN</option><option value="ru">RU</option><option value="es">ES</option>
-    </select>
-    <button id="cart-btn" class="icon-btn" onclick="go('cart')" aria-label="Cart">🛒<span id="cart-count" class="badge">0</span></button>
-  </div>
+  <button class="iconbtn" id="cart-btn" onclick="go('cart')" aria-label="Cart">
+    <svg viewBox="0 0 24 24" width="24" height="24"><path d="M6 6h15l-1.5 9h-12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 6 5 3H2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="20" r="1.5" fill="currentColor"/><circle cx="18" cy="20" r="1.5" fill="currentColor"/></svg>
+    <span id="cart-count" class="badge">0</span>
+  </button>
 </header>
+
+<!-- ===== BURGER DRAWER (slide-in menu) ===== -->
+<div class="drawer-backdrop" id="drawer-backdrop" onclick="toggleMenu(false)"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer__head">
+    <div class="appbar__brand">
+      <span class="appbar__logo"><svg viewBox="0 0 32 32" width="30" height="30"><path d="M16 2C16 2 6 13.5 6 20a10 10 0 0 0 20 0c0-6.5-10-18-10-18z" fill="#21C0CE"/><path d="M12 20a4 4 0 0 0 4 4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>
+      <div><div class="appbar__name">Califnco</div><div class="drawer__sub" id="drawer-user">Pure water, smart living</div></div>
+    </div>
+    <button class="iconbtn" onclick="toggleMenu(false)" aria-label="Close">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <nav class="drawer__nav" id="drawer-nav"></nav>
+  <div class="drawer__foot">
+    <div class="drawer__row">
+      <span id="lbl-lang">🌐 Language</span>
+      <div class="seg" id="lang-seg">
+        <button data-lang="en">EN</button><button data-lang="ru">RU</button><button data-lang="es">ES</button>
+      </div>
+    </div>
+    <div class="drawer__row">
+      <span id="lbl-theme">🌙 Dark mode</span>
+      <label class="switch"><input type="checkbox" id="theme-toggle" onchange="setTheme(this.checked?'dark':'light')"><span class="slider"></span></label>
+    </div>
+    <div id="drawer-auth"></div>
+  </div>
+</aside>
+
+<!-- ===== MAIN ===== -->
 <main id="app" class="container"></main>
 <div id="toast" class="toast"></div>
+
 <script src="js/i18n.js"></script>
 <script src="js/api.js"></script>
 <script src="js/app.js"></script>

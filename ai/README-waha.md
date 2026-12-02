@@ -1,38 +1,34 @@
-# WhatsApp Status bonus (+10) — WAHA setup
+# WhatsApp Status bonus (+10) — via wa-bridge
 
-The daily product is posted to **WhatsApp Status** (Story) via **WAHA** (WhatsApp HTTP
-API — free, open-source, runs locally via Docker) using a **secondary number**. This is
-the assignment's WhatsApp Status bonus.
+The daily product is posted to **WhatsApp Status** (Story) through **wa-bridge** — the same
+WhatsApp gateway the tezmed/markerapp projects use, at `http://10.1.72.123:9991`. This is the
+assignment's WhatsApp Status bonus.
 
 ## How it fits
-`ai/post.js` (the daily cron job) already generates the AI image + caption. It now ALSO
-posts that to WhatsApp Status through `ai/waha.js`. When WAHA isn't configured it runs in
-**demo mode** (logs the status to `ai/out/whatsapp-status.jsonl`), so the workflow is
-complete and switches to real posting the moment a number is linked.
+`ai/post.js` (the daily cron job) generates the AI image + caption, then posts it to WhatsApp
+Status through `ai/waha.js`, which calls the wa-bridge gateway endpoint **`POST /status`**:
 
-## Setup (one-time)
+- **image status** → `{ imageBase64, caption, mimetype }` → wa-bridge posts to `status@broadcast`
+  via whatsapp-web.js `MessageMedia`.
+- **text status** → `{ text }`.
 
-**1. Start WAHA (Docker):**
+Auth: header **`x-gw-token`** = `WA_GW_TOKEN` (the gateway token from
+`/home/smidt/assistant/wa-bridge/.env` on the wa-bridge host).
+
+When wa-bridge isn't reachable / `WA_GW_TOKEN` isn't set, it runs in **demo mode** (logs the
+status to `ai/out/whatsapp-status.jsonl`), so the workflow is complete and switches to real
+posting the moment the gateway is configured.
+
+## The wa-bridge `/status` endpoint
+Added to the wa-bridge gateway (`bot.js`) — see `tools/wa_bridge_add_status.py`. It validates
+the WhatsApp client is connected, then sends to `status@broadcast`. It lives alongside the
+existing `/send`, `/chats`, `/health`, `/logout` gateway routes.
+
+## Setup
 ```bash
-docker compose -f ai/docker-compose.waha.yml up -d
-```
-WAHA dashboard: <http://localhost:3000/dashboard>
-
-**2. Link a SECONDARY WhatsApp number:**
-- On a spare phone, install WhatsApp and register the secondary number.
-- Open <http://localhost:3000/dashboard> → Sessions → **Start** → scan the QR with that phone.
-- (Do NOT use your primary number.)
-
-**3. Point the workflow at WAHA** (e.g. in `server/.env` or the cron environment):
-```bash
-export WAHA_URL=http://localhost:3000
-export WAHA_SESSION=default
-# optional:
-export WAHA_API_KEY=change-me
-```
-
-**4. Test / run:**
-```bash
+# on the post runner (where ai/post.js runs):
+export WA_BRIDGE_URL=http://10.1.72.123:9991     # default
+export WA_GW_TOKEN=<token from wa-bridge/.env>   # required
 node ai/post.js          # generates the daily post AND posts it to WhatsApp Status
 ```
 
@@ -40,7 +36,7 @@ The daily cron (`0 9 * * * node ai/post.js`) then posts to **both Instagram and 
 Status** automatically — no manual work.
 
 ## Notes
-- WAHA endpoint used: `POST {WAHA_URL}/api/{session}/status/image` (image status) or
-  `/api/{session}/status` (text). Adjust `ai/waha.js` if your WAHA version differs.
-- Keep the secondary phone online (WhatsApp Web session) for status posting to work.
-- If the API key is set in WAHA, set the same `WAHA_API_KEY` here.
+- wa-bridge runs under systemd (`wa-bridge.service`, `Restart=always`) with whatsapp-web.js
+  `LocalAuth` (session survives restarts). If it's killed with SIGKILL the WhatsApp session can
+  hang on restore and need a fresh QR (`WA_QR_TG=1` + restart auto-sends the QR to Telegram).
+- Keep the linked phone online (WhatsApp Web session) for status posting to work.
