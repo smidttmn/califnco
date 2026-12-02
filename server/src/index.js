@@ -63,6 +63,9 @@ app.use('/downloads', express.static(path.join(root, 'downloads'), {
   setHeaders: (res) => res.setHeader('Content-Type', 'application/vnd.android.package-archive')
 }));
 app.use('/admin', express.static(path.join(root, 'admin', 'dist')));
+// Product images served at root /img/products so the landing (/) and store (/app/)
+// both resolve the relative `img/products/<id>.jpg` paths correctly.
+app.use('/img/products', express.static(path.join(root, 'android', 'assets', 'www', 'img', 'products')));
 // Mobile SPA (same app as the Android WebView) served as a web app / PWA
 app.use('/app', express.static(path.join(root, 'android', 'assets', 'www')));
 app.use(express.static(path.join(root, 'landing')));

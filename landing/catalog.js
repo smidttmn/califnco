@@ -56,7 +56,7 @@
     var list = state.products.filter(function (p) { return !state.category || p.category === state.category; });
     grid.innerHTML = list.map(function (p) {
       return '<article class="product reveal in" onclick="location.href=\'/app/#/product/' + esc(p.id) + '\'" style="cursor:pointer">' +
-        '<div class="product__art"><img class="product__img" src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async" onerror="this.src=\'img/landing-product-1.jpg\'"></div>' +
+        '<div class="product__art"><img class="product__img" src="/app/' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'img/landing-product-1.jpg\'"></div>' +
         '<h3 class="product__name">' + esc(p.name) + '</h3>' +
         '<div class="product__row"><span class="product__price">' + money(p.price) + '</span>' +
         '<button class="btn btn--dark btn--sm" type="button" onclick="event.stopPropagation();window.__lcAdd(\'' + esc(p.id) + '\')">' + t(LBL.add) + '</button></div>' +

@@ -1336,3 +1336,8 @@ main,
 .products__filters .chip--on{background:var(--aqua);color:#062B3A;border-color:var(--aqua)}
 #catalog-grid .product{cursor:pointer}
 #catalog-grid .product__img{width:100%;height:180px;object-fit:cover;border-radius:12px;background:#e2e8f0}
+
+/* Fix horizontal overflow (decorative glow) + crowded header */
+html,body{overflow-x:hidden}
+.header__download{display:none}
+@media(min-width:1180px){.header__download{display:inline-flex}}
