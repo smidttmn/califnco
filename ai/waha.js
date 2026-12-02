@@ -15,13 +15,13 @@
  */
 const fs = require('fs');
 
-const WAHA_URL = process.env.WAHA_URL || '';
-const SESSION = process.env.WAHA_SESSION || 'default';
+const WAHA_URL = process.env.WAHA_URL || 'http://10.1.72.123:9452/api';
+const SESSION = process.env.WAHA_SESSION || '77059948670-bot';
 const API_KEY = process.env.WAHA_API_KEY || '';
 
 function headers() {
   const h = { 'Content-Type': 'application/json' };
-  if (API_KEY) h['X-API-Key'] = API_KEY;
+  if (API_KEY) h['X-Api-Key'] = API_KEY;
   return h;
 }
 
