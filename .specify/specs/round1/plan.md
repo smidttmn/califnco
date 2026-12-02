@@ -86,7 +86,7 @@
 
 ## Deployment
 
-- **Server 10.1.72.120** (smidt/Apple0589): API + Landing + Admin + APK hosting (nginx)
+- **Server 10.1.72.120** (credentials provided separately): API + Landing + Admin + APK hosting (nginx)
 - **Domain** califnco.faceartstore.com via nginx-ui reverse proxy
 - **Admin Panel** also deployable to Vercel
 - **APK** built via `flutter build apk` → `/downloads/Califnco.apk`

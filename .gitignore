@@ -9,3 +9,4 @@ __pycache__/
 *.keystore
 docs/screenshots/*.png
 server/firebase-service-account.json
+android/debug.keystore

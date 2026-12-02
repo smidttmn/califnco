@@ -19,7 +19,7 @@
     "type": "service_account",
     "project_id": "...",
     "private_key_id": "...",
-    "private_key": "-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n",
+    "private_key": "<redacted — your private key>",
     "client_email": "firebase-adminsdk-xxxxx@califnco-xxxxx.iam.gserviceaccount.com",
     "client_id": "...",
     "auth_uri": "https://accounts.google.com/o/oauth2/auth",
