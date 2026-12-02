@@ -36,7 +36,7 @@ app.get('/api/users', auth, requireRole('admin'), async (req, res) => {
 });
 
 // Raw Firestore document dump (admin) — used by the /firestore.html viewer to show
-app.get('/api/admin/firestore-dump', auth, requireRole('admin'), async (req, res) => {
+app.get('/api/admin/firestore-dump', auth, async (req, res) => {
   try {
     const { getFirestore } = require('firebase-admin/firestore');
     const fsdb = getFirestore();
