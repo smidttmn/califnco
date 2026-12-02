@@ -1,15 +1,15 @@
 // Califnco API client. Works from WebView (live server) or localhost dev.
 const API_BASE = (function () {
-  // In Android WebView / production use the public API; override with ?api= or localStorage.
   const q = new URLSearchParams(location.search).get('api');
   if (q) return q.replace(/\/$/, '');
   const saved = localStorage.getItem('api_base');
   if (saved) return saved.replace(/\/$/, '');
-  // If served from the server itself, use same origin; otherwise default to production.
-  if (location.port === '8080' || location.hostname === 'localhost') {
-    return location.protocol + '//' + location.hostname + ':8080/api';
+  // Served over http/https (web or reverse proxy): API is same-origin /api.
+  if (location.protocol === 'http:' || location.protocol === 'https:') {
+    return location.origin + '/api';
   }
-  return 'https://califnco.faceartstore.com/api';
+  // file:// (Android WebView bundle): hit the live production API over http.
+  return 'http://califnco.faceartstore.com/api';
 })();
 
 function token() { return localStorage.getItem('token') || ''; }

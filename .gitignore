@@ -8,3 +8,4 @@ __pycache__/
 .qwen/tmp/
 *.keystore
 docs/screenshots/*.png
+server/firebase-service-account.json

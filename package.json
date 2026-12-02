@@ -1,0 +1,18 @@
+{
+  "name": "califnco",
+  "version": "1.0.0",
+  "description": "Round 1 Technical Assignment (Software Developer). A full-stack e-commerce platform for water purifiers: **Android app + web admin + REST API + trilingual landing**, built entirely on **free tools (₹0)**.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "playwright": "1.65.2"
+  }
+}

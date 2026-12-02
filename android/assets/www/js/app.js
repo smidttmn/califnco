@@ -55,7 +55,7 @@ function viewLogin(app) {
 async function doLogin() {
   try {
     const r = await API.login({ email: v('email'), password: v('password') });
-    setAuth(r.token, r.user); state.user = r.user; toast(t('welcome') + ', ' + r.user.name); render();
+    setAuth(r.token, r.user); state.user = r.user; toast(t('welcome') + ', ' + r.user.name); go('catalog');
   } catch (e) { toast(e.message); }
 }
 function viewRegister(app) {
