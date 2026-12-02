@@ -31,7 +31,7 @@ Legend: [x] done · [~] partial · [ ] not done
 
 ## Phase 3 — Landing + Admin
 - [x] 3.1 Landing trilingual (ru/en/es-MX), Login + adjacent Download-APK, photorealistic
-- [~] 3.2 Admin Panel SPA (orders live, dealers, service) — live at /app/#/admin (Vercel: нужен аккаунт)
+- [x] 3.2 Admin Panel — DEPLOYED на Vercel (califnco-admin2.vercel.app): заказы, пользователи, дилеры, сервис
 - [x] 3.3 Serve APK from /downloads on landing
 
 ## Phase 4 — AI Automation (ai/)

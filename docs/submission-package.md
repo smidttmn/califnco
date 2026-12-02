@@ -12,7 +12,7 @@
 | Android APK | `http://califnco.faceartstore.com/downloads/Califnco.apk` | ✅ 8.7 MB, скачивается |
 | Приложение (веб) | `http://califnco.faceartstore.com/app/` | ✅ каталог 55 товаров, роли |
 | Лендинг | `http://califnco.faceartstore.com/` | ✅ Login + Скачать-APK рядом |
-| Admin-панель | `http://califnco.faceartstore.com/app/#/admin` | ✅ живая (роль admin) |
+| Admin-панель (Vercel) | `https://califnco-admin2.vercel.app` | ✅ живая (заказы, пользователи, дилеры, сервис) |
 | Firebase Firestore | `http://califnco.faceartstore.com/app/firestore.html` | ✅ реальные документы |
 | Видео (App→Admin→Firestore) | `docs/video/califnco-sc1-flow.mp4` (24 сек) → залить на Drive | ✅ записано |
 | Исходный код | `[GitHub / Drive-архив]` | заполнить |
@@ -36,7 +36,7 @@
 - [x] **3 языка** — ru / en / es-MX
 - [x] **Карты/адреса** — OSM embed в оформлении заказа
 - [x] **Dark mode** — есть
-- [ ] **Admin на Vercel** — сейчас жив на нашем хостинге (ссылка выше). Для Vercel: задеплоить `admin`/SPA через Vercel-дашборд (drag-drop или `vercel` CLI с аккаунтом). Нужен доступ к Vercel-аккаунту.
+- [x] **Admin на Vercel** — `https://califnco-admin2.vercel.app` (заказы, пользователи, дилеры, сервис). Логин: demo.admin@califnco.com / demo1234
 - [ ] **Реальный Instagram-постинг** — demo-mode (AI-генерация работает; нет IG Professional + продукта в Meta для токена). Альтернатива заявлена в письме.
 - [ ] **Email/SMS live** — провайдеры реализованы, free-tier fallback (логирование) без ключей.
 - [ ] **Google Drive** — залить видео/код, выставить «Anyone with the link can view».

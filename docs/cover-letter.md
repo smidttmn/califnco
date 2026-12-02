@@ -22,8 +22,8 @@
   заказов, запись на сервис, профиль, push-уведомления (FCM-готовность).
 - **Три роли:** Покупатель (Customer), Дилер (Dealer), Админ (Admin) с раздельным
   доступом; дилеры видят оптовые цены и оформляют оптовые заказы.
-- **Admin-панель** — управление заказами (живая синхронизация), одобрение/отклонение
-  дилеров, сервисный деск. Развёрнута и работает по ссылке ниже.
+- **Admin-панель** — управление заказами (живая синхронизация), пользователями,
+  одобрение/отклонение дилеров, сервисный деск. Развёрнута живьём на **Vercel**.
 - **Бэкенд (REST API)** — Node.js/Express; данные хранятся в **Firebase Firestore**
   (реальная интеграция: заказы/пользователи/товары пишутся и читаются из Firestore).
 - **Платежи** — Razorpay (test-mode, без KYC).
@@ -56,7 +56,7 @@
 - Android APK: http://califnco.faceartstore.com/downloads/Califnco.apk
 - Приложение (веб): http://califnco.faceartstore.com/app/
 - Лендинг: http://califnco.faceartstore.com/
-- Admin-панель: http://califnco.faceartstore.com/app/#/admin
+- Admin-панель (Vercel): https://califnco-admin2.vercel.app
 - Firebase Firestore (документы в реальном времени): http://califnco.faceartstore.com/app/firestore.html
 - Видео (App → Admin → Firestore): вложение / см. ссылку Drive
 - Исходный код: см. архив/репозиторий
@@ -85,8 +85,8 @@ the "Califnco" water e-commerce platform, built entirely on free tools (₹0).
   profile, and push-notification readiness (FCM).
 - **Three roles:** Customer, Dealer, Admin with separate access; dealers see
   wholesale prices and place bulk orders.
-- **Admin panel** — order management (live sync), dealer approval/rejection, service
-  desk. Deployed and live at the link below.
+- **Admin panel** — order management (live sync), user management, dealer
+  approval/rejection, service desk. Deployed live on **Vercel**.
 - **Backend (REST API)** — Node.js/Express; data is stored in **Firebase Firestore**
   (real integration: orders/users/products are written to and read from Firestore).
 - **Payments** — Razorpay (test mode, zero KYC).
@@ -119,7 +119,7 @@ the "Califnco" water e-commerce platform, built entirely on free tools (₹0).
 - Android APK: http://califnco.faceartstore.com/downloads/Califnco.apk
 - Web app: http://califnco.faceartstore.com/app/
 - Landing: http://califnco.faceartstore.com/
-- Admin panel: http://califnco.faceartstore.com/app/#/admin
+- Admin panel (Vercel): https://califnco-admin2.vercel.app
 - Firebase Firestore (live documents): http://califnco.faceartstore.com/app/firestore.html
 - Video (App → Admin → Firestore): attached / see Drive link
 - Source code: see archive/repository

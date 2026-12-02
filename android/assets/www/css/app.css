@@ -1,12 +1,17 @@
-:root{--bg:#f8fafc;--card:#fff;--text:#0f172a;--muted:#64748b;--primary:#0e7490;--primary-d:#155e75;--accent:#06b6d4;--border:#e2e8f0;--ok:#16a34a;--warn:#dc2626;}
-body.dark{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--border:#334155;}
+:root{--bg:#F2F8F9;--card:#FFFFFF;--text:#062B3A;--muted:#3E6B7A;--primary:#0B3B4D;--primary-d:#062B3A;--accent:#21C0CE;--amber:#FFC978;--border:#D6E7EC;--ok:#16a34a;--warn:#dc2626;}
+body.dark{--bg:#062B3A;--card:#0B3B4D;--text:#F2F8F9;--muted:#A9E6EC;--border:#12505F;}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);}
+body{font-family:'Outfit',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);}
+h1,h2,h3,.section-title,.brand,.price{font-family:'Fraunces','Outfit',serif;}
 .container{max-width:1100px;margin:0 auto;padding:16px;}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;}
-.brand{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700;color:var(--primary);cursor:pointer}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 28px;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer}
+.brand__mark{display:flex;align-items:center}
+.brand__name{font-family:'Fraunces',serif;font-size:23px;font-weight:700;color:var(--primary);letter-spacing:-.02em}
+.topnav{display:flex;gap:4px;flex-wrap:wrap}
+.top-actions{display:flex;align-items:center;gap:10px}
+.lang-switch{padding:8px 12px;border:1px solid var(--border);border-radius:10px;background:var(--card);cursor:pointer;font-weight:500}
 .logo{font-size:24px}
-.top-actions{display:flex;align-items:center;gap:8px}
 .icon-btn{background:none;border:none;font-size:20px;cursor:pointer;position:relative;color:var(--text)}
 .badge{position:absolute;top:-6px;right:-8px;background:var(--warn);color:#fff;font-size:11px;border-radius:999px;padding:1px 5px;}
 select,button,input{font:inherit;color:inherit}

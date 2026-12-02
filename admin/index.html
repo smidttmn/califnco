@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Califnco — Admin Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Outfit:wght@300;400;500;600;700&display=swap">
+<style>
+:root{--bg:#F2F8F9;--card:#fff;--text:#062B3A;--muted:#3E6B7A;--primary:#0B3B4D;--aqua:#21C0CE;--amber:#FFC978;--border:#D6E7EC;--ok:#16a34a;--warn:#dc2626;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Outfit',system-ui,sans-serif;background:var(--bg);color:var(--text);}
+h1,h2,h3,.brand{font-family:'Fraunces',serif}
+button{font:inherit;cursor:pointer}
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.login .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:36px;width:100%;max-width:400px;box-shadow:0 20px 50px rgba(6,43,58,.1)}
+.login h1{font-size:24px;margin-bottom:6px}.muted{color:var(--muted);font-size:14px}
+.field{margin:14px 0}.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.field input{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;font-size:15px}
+.btn{background:var(--primary);color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:600}
+.btn.block{width:100%}.btn.ghost{background:transparent;color:var(--primary);border:1px solid var(--primary)}
+.btn.sm{padding:7px 12px;font-size:13px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
+.brand{font-size:22px;font-weight:700;color:var(--primary);display:flex;gap:10px;align-items:center}
+.badge{background:var(--aqua);color:#033;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.wrap{display:flex;min-height:calc(100vh - 66px)}
+.side{width:230px;background:var(--card);border-right:1px solid var(--border);padding:20px 12px}
+.side button{display:block;width:100%;text-align:left;background:none;border:none;padding:12px 14px;border-radius:10px;color:var(--muted);font-weight:500;margin-bottom:4px}
+.side button.active,.side button:hover{background:var(--primary);color:#fff}
+.main{flex:1;padding:28px}
+.tabs-title{font-size:22px;margin-bottom:18px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--border)}
+th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--border);font-size:14px}
+th{background:#EAF3F5;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:none}
+.status{padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.pending{background:#FEF3C7;color:#92400E}.confirmed{background:#DBEA FE;color:#1E40AF}
+.shipped{background:#E0E7FF;color:#3730A3}.delivered{background:#DCFCE7;color:#166534}
+.cancelled{background:#FEE2E2;color:#991B1B}.approved{background:#DCFCE7;color:#166534}.rejected{background:#FEE2E2;color:#991B1B}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+@media(max-width:720px){.wrap{flex-direction:column}.side{width:100%;display:flex;gap:6px;overflow:auto}.side button{width:auto;white-space:nowrap}}
+</style>
+</head>
+<body>
+<div id="login" class="login">
+  <div class="card">
+    <h1>💧 Califnco</h1>
+    <p class="muted">Admin Panel — управление магазином</p>
+    <div class="field"><label>Email</label><input id="email" type="email"></div>
+    <div class="field"><label>Password</label><input id="password" type="password"></div>
+    <button class="btn block" onclick="login()">Log in</button>
+    <p class="muted" id="login-err" style="color:var(--warn);margin-top:10px"></p>
+  </div>
+</div>
+
+<div id="panel" style="display:none">
+  <header class="topbar">
+    <div class="brand">💧 Califnco <span class="badge">Admin</span></div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <span class="muted" id="who"></span>
+      <button class="btn ghost sm" onclick="logout()">Log out</button>
+    </div>
+  </header>
+  <div class="wrap">
+    <nav class="side">
+      <button data-tab="orders" class="active">📦 Orders</button>
+      <button data-tab="users">👥 Users</button>
+      <button data-tab="dealers">🤝 Dealers</button>
+      <button data-tab="service">🛠 Service</button>
+    </nav>
+    <main class="main"><div id="content"></div></main>
+  </div>
+</div>
+
+<script>
+const API = 'https://califnco.faceartstore.com/api';
+let TOKEN = localStorage.getItem('admin_token') || '';
+let USER = null;
+
+async function api(path, opts = {}) {
+  const res = await fetch(API + path, {
+    method: opts.method || 'GET',
+    headers: { 'Content-Type': 'application/json', ...(TOKEN ? { Authorization: 'Bearer ' + TOKEN } : {}) },
+    body: opts.body ? JSON.stringify(opts.body) : undefined,
+  });
+  if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || ('HTTP ' + res.status));
+  return res.json();
+}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&','<':'<','>':'>','"':'"'}[c]));}
+
+async function login() {
+  try {
+    const r = await api('/auth/login', { method: 'POST', body: { email: v('email'), password: v('password') } });
+    if (r.user.role !== 'admin') { document.getElementById('login-err').textContent = 'Not an admin account'; return; }
+    TOKEN = r.token; USER = r.user; localStorage.setItem('admin_token', TOKEN);
+    showPanel();
+  } catch (e) { document.getElementById('login-err').textContent = e.message; }
+}
+function logout() { TOKEN = ''; USER = null; localStorage.removeItem('admin_token'); location.reload(); }
+function v(id) { return (document.getElementById(id) || {}).value || ''; }
+
+function showPanel() {
+  document.getElementById('login').style.display = 'none';
+  document.getElementById('panel').style.display = 'block';
+  document.getElementById('who').textContent = USER ? USER.email : '';
+  document.querySelectorAll('.side button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.side button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); render(b.getAttribute('data-tab'));
+  }));
+  render('orders');
+}
+
+async function render(tab) {
+  const el = document.getElementById('content');
+  el.innerHTML = '<div class="empty">Loading…</div>';
+  try {
+    if (tab === 'orders') {
+      const rows = await api('/orders?all=1');
+      el.innerHTML = `<h2 class="tabs-title">Заказы / Orders</h2>` + table(
+        ['#', 'Items', 'Total', 'Type', 'Status', 'Actions'],
+        rows.map(o => [`<b>${o.id.slice(0,8)}</b>`, o.items.map(i => esc(i.name)+'×'+i.qty).join(', '), '₹'+Number(o.total).toLocaleString('en-IN'), o.type,
+          `<span class="status ${o.status}">${o.status}</span>`,
+          ['confirmed','shipped','delivered','cancelled'].map(s => `<button class="btn ghost sm" onclick="setOrder('${o.id}','${s}')">${s}</button>`).join(' ')]));
+    } else if (tab === 'users') {
+      const rows = await api('/users');
+      el.innerHTML = `<h2 class="tabs-title">Пользователи / Users</h2>` + table(
+        ['Name', 'Email', 'Role', 'Phone', 'Locale', 'Registered'],
+        rows.map(u => [esc(u.name), esc(u.email), `<span class="status confirmed">${esc(u.role)}</span>`, esc(u.phone||'—'), esc(u.locale||'—'), (u.createdAt||'').slice(0,10)]));
+    } else if (tab === 'dealers') {
+      const rows = await api('/dealers');
+      el.innerHTML = `<h2 class="tabs-title">Дилеры / Dealers</h2>` + table(
+        ['Company', 'User', 'Status', 'Actions'],
+        rows.map(d => [esc(d.company||'—'), esc(String(d.userId).slice(0,8)), `<span class="status ${d.status}">${d.status}</span>`,
+          d.status === 'pending' ? `<button class="btn sm" onclick="setDealer('${d.id}','approved')">Approve</button> <button class="btn ghost sm" onclick="setDealer('${d.id}','rejected')">Reject</button>` : '—']));
+    } else if (tab === 'service') {
+      const rows = await api('/service?all=1');
+      el.innerHTML = `<h2 class="tabs-title">Сервис / Service desk</h2>` + table(
+        ['Date', 'Address', 'Status', 'Actions'],
+        rows.map(s => [esc(s.date), esc(s.address), `<span class="status ${s.status}">${s.status}</span>`,
+          ['confirmed','delivered','cancelled'].map(x => `<button class="btn ghost sm" onclick="setService('${s.id}','${x}')">${x}</button>`).join(' ')]));
+    }
+  } catch (e) { el.innerHTML = `<div class="empty">⚠️ ${esc(e.message)}</div>`; }
+}
+
+function table(head, rows) {
+  return `<table><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${
+    rows.length ? rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('') : `<tr><td colspan="${head.length}" class="empty">Нет данных</td></tr>`
+  }</tbody></table>`;
+}
+async function setOrder(id, status) { try { await api(`/orders/${id}/status`, { method: 'PATCH', body: { status } }); render('orders'); } catch (e) { alert(e.message); } }
+async function setDealer(id, status) { try { await api(`/dealers/${id}`, { method: 'PATCH', body: { status } }); render('dealers'); } catch (e) { alert(e.message); } }
+async function setService(id, status) { try { await api(`/service/${id}/status`, { method: 'PATCH', body: { status } }); render('service'); } catch (e) { alert(e.message); } }
+
+// auto-login if token present
+(async () => {
+  if (TOKEN) {
+    try { const r = await api('/auth/me'); if (r.user.role === 'admin') { USER = r.user; showPanel(); return; } } catch (e) {}
+    TOKEN = ''; localStorage.removeItem('admin_token');
+  }
+  document.getElementById('login').style.display = 'flex';
+})();
+</script>
+</body>
+</html>

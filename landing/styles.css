@@ -1330,3 +1330,9 @@ main,
 .product__art { position: relative; aspect-ratio: 280/190; overflow: hidden; border-radius: 14px; }
 .product__img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .hero__img { object-fit: cover; width: 100%; height: 100%; border-radius: 18px; }
+
+/* Live catalog filters + grid (unified store) */
+.products__filters .chip{cursor:pointer;border:1px solid var(--line,#cfe0e4)}
+.products__filters .chip--on{background:var(--aqua);color:#062B3A;border-color:var(--aqua)}
+#catalog-grid .product{cursor:pointer}
+#catalog-grid .product__img{width:100%;height:180px;object-fit:cover;border-radius:12px;background:#e2e8f0}

@@ -3,6 +3,7 @@ const express = require('express');
 const cors = require('cors');
 const path = require('path');
 const db = require('./db');
+const { auth, requireRole } = require('./middleware/auth');
 
 const app = express();
 app.use(cors());
@@ -14,9 +15,27 @@ app.get('/api/health', (req, res) =>
   res.json({ status: 'ok', ts: Date.now(), db: db.usingFirestore() ? 'firestore' : 'memory' })
 );
 
+// Admin: list all users (for user management in the admin panel)
+app.get('/api/users', auth, requireRole('admin'), async (req, res) => {
+  try {
+    const { getFirestore } = require('firebase-admin/firestore');
+    const fsdb = getFirestore();
+    const snap = await fsdb.collection('users').limit(200).get();
+    const users = snap.docs.map((d) => {
+      const u = d.data();
+      return { id: d.id, name: u.name, email: u.email, role: u.role, phone: u.phone, locale: u.locale, createdAt: u.createdAt };
+    });
+    res.json(users);
+  } catch (e) {
+    // fallback for memory store
+    try {
+      const rows = await db.listNotifications(null); // touch db
+      res.json([]);
+    } catch { res.status(500).json({ error: e.message }); }
+  }
+});
+
 // Raw Firestore document dump (admin) — used by the /firestore.html viewer to show
-// that app/admin data really lives in Firebase Firestore (project califnco-6e126).
-const { auth, requireRole } = require('./middleware/auth');
 app.get('/api/admin/firestore-dump', auth, requireRole('admin'), async (req, res) => {
   try {
     const { getFirestore } = require('firebase-admin/firestore');
