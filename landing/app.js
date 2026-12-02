@@ -102,6 +102,7 @@
 
       'cta.login': 'Login',
       'cta.download': 'Download App',
+      'cta.catalog': 'Browse Catalog',
       'cta.eyebrow': '03 — Get started',
       'cta.titleA': 'Ready for water',
       'cta.titleB': 'you can measure?',
@@ -215,6 +216,7 @@
 
       'cta.login': 'Войти',
       'cta.download': 'Скачать приложение',
+      'cta.catalog': 'Каталог товаров',
       'cta.eyebrow': '03 — Начните',
       'cta.titleA': 'Готовы к воде,',
       'cta.titleB': 'которую можно измерить?',
@@ -328,6 +330,7 @@
 
       'cta.login': 'Iniciar sesión',
       'cta.download': 'Descargar app',
+      'cta.catalog': 'Ver catálogo',
       'cta.eyebrow': '03 — Empieza ahora',
       'cta.titleA': '¿Listo para agua',
       'cta.titleB': 'que puedes medir?',

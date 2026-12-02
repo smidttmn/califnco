@@ -34,6 +34,7 @@
 - [x] **AI-automation** — AI-картинка + капшен + хэштеги, cron ежедневно (0 9 * * *)
 - [x] **Razorpay** — test-mode checkout
 - [x] **3 языка** — ru / en / es-MX
+- [x] **Карты/адреса** — OSM embed в оформлении заказа
 - [x] **Dark mode** — есть
 - [ ] **Admin на Vercel** — сейчас жив на нашем хостинге (ссылка выше). Для Vercel: задеплоить `admin`/SPA через Vercel-дашборд (drag-drop или `vercel` CLI с аккаунтом). Нужен доступ к Vercel-аккаунту.
 - [ ] **Реальный Instagram-постинг** — demo-mode (AI-генерация работает; нет IG Professional + продукта в Meta для токена). Альтернатива заявлена в письме.
@@ -65,7 +66,7 @@
 | Код/архитектура | 10 | ✅ чистый SPA + REST API + Firestore |
 | Firebase Auth/Firestore/FCM | 8 | ✅ Firestore (реально), Auth настроен, FCM-готовность |
 | Razorpay test | 5 | ✅ test-mode + mock |
-| Карты/адреса | 4 | ❌ не сделано (честно не заявляем) |
+| Карты/адреса | 4 | ✅ OSM embed в адресе доставки/профиле (без API-ключа) |
 | Email/SMS | 3 | ⚠️ реализованы, free-tier fallback (без ключей) |
 | Cron автопостинг | 10 | ✅ cron 0 9 * * * настроен |
 | AI image | 8 | ✅ Pollinations |

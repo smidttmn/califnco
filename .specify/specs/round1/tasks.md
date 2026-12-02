@@ -47,7 +47,7 @@ Legend: [x] done · [~] partial · [ ] not done
 ## P1 bonuses
 - [x] Dark mode (toggle в профиле)
 - [x] Lightbox / image zoom
-- [ ] Maps/addresses (OpenStreetMap) — не сделано
+- [x] Maps/addresses (OpenStreetMap embed в оформлении заказа) — 4 пт
 - [ ] WhatsApp/WAHA bonus — пропущено
 
 ## Open dependencies (у владельца)

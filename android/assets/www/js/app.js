@@ -161,6 +161,11 @@ function viewCheckout(app) {
   const type = currentUserRole() === 'dealer' ? 'bulk' : 'retail';
   app.innerHTML = `<h2 class="section-title">${t('checkout')}</h2>
     <div class="card"><div class="field"><label>${t('address')}</label><input id="address" placeholder="${t('address')}"></div>
+    <div class="field"><label>${t('deliveryMap')}</label>
+      <iframe title="${t('deliveryMap')}" width="100%" height="220" style="border:1px solid var(--border);border-radius:10px" loading="lazy"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=-99.20%2C19.35%2C-99.05%2C19.50&layer=mapnik&marker=19.4326%2C-99.1332"></iframe>
+      <div class="muted">${t('mapNote')}</div>
+    </div>
     <div class="row spread"><h3>${t('total')} (${state.cart.length} ${t('items')})</h3><div class="price">${money(total)}</div></div>
     <button class="btn block" style="margin-top:12px" onclick="placeOrder('${type}',${total})">${t('placeOrder')}</button>
     <button class="btn ghost block" style="margin-top:8px" onclick="payAndOrder('${type}',${total})">${t('payNow')}</button></div>`;

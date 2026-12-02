@@ -49,7 +49,8 @@
   при появлении токена.
 - **Email/SMS-уведомления** — провайдеры (EmailJS/TextBee) реализованы, но без
   ключей работают в free-tier режиме логирования (сохраняются в базу).
-- **Карты/адреса** — в этой версии не реализованы (намеренно не заявляю).
+- **Адрес доставки / карты** — при оформлении заказа и в профиле адрес сопровождается
+  интерактивной картой на **OpenStreetMap** (открытые данные, без API-ключа).
 
 **Ссылки:**
 - Android APK: http://califnco.faceartstore.com/downloads/Califnco.apk
@@ -111,7 +112,8 @@ the "Califnco" water e-commerce platform, built entirely on free tools (₹0).
   token is available.
 - **Email/SMS notifications** — the providers (EmailJS/TextBee) are implemented but
   run in free-tier logging mode without keys (persisted to the database).
-- **Maps/addresses** — intentionally not implemented in this version (not claimed).
+- **Delivery address / maps** — the checkout and profile show the delivery address
+  alongside an interactive **OpenStreetMap** map (open-source, no API key).
 
 **Links:**
 - Android APK: http://califnco.faceartstore.com/downloads/Califnco.apk
