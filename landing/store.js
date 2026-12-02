@@ -9,13 +9,28 @@
 
   // ---------- i18n (subset used by the store) ----------
   var T = {
-    en: { cart: 'Cart', checkout: 'Checkout', placeOrder: 'Place order', total: 'Total', empty: 'Your cart is empty', remove: 'Remove', login: 'Log in', register: 'Create account', logout: 'Log out', email: 'Email', password: 'Password', name: 'Full name', phone: 'Phone', address: 'Delivery address', city: 'City', payment: 'Payment', payCard: 'Card (Razorpay test)', payCod: 'Cash on delivery', cardName: 'Name on card', cardNum: 'Card number', cardExp: 'MM/YY', cardCvc: 'CVC', orderPlaced: 'Order placed!', orderNo: 'Order', thanks: 'Thank you for your purchase', viewOrders: 'View my orders', continue: 'Continue shopping', myOrders: 'My orders', myProfile: 'Profile', save: 'Save', status: 'Status', date: 'Date', items: 'items', account: 'Account', subtotal: 'Subtotal', proceed: 'Proceed to checkout', required: 'Please fill in all fields', orderHistory: 'Order history', noOrders: 'No orders yet', confirm: 'Confirm & pay', summary: 'Order summary' },
-    ru: { cart: 'Корзина', checkout: 'Оформление', placeOrder: 'Оформить заказ', total: 'Итого', empty: 'Корзина пуста', remove: 'Убрать', login: 'Вход', register: 'Регистрация', logout: 'Выйти', email: 'Почта', password: 'Пароль', name: 'Имя', phone: 'Телефон', address: 'Адрес доставки', city: 'Город', payment: 'Оплата', payCard: 'Карта (Razorpay test)', payCOD: 'При получении', payCod: 'При получении', cardName: 'Имя на карте', cardNum: 'Номер карты', cardExp: 'ММ/ГГ', cardCvc: 'CVC', orderPlaced: 'Заказ оформлен!', orderNo: 'Заказ', thanks: 'Спасибо за покупку', viewOrders: 'Мои заказы', continue: 'Продолжить покупки', myOrders: 'Мои заказы', myProfile: 'Профиль', save: 'Сохранить', status: 'Статус', date: 'Дата', items: 'товаров', account: 'Кабинет', subtotal: 'Сумма', proceed: 'Перейти к оформлению', required: 'Заполните все поля', orderHistory: 'История заказов', noOrders: 'Заказов пока нет', confirm: 'Подтвердить и оплатить', summary: 'Ваш заказ' },
-    es: { cart: 'Carrito', checkout: 'Pagar', placeOrder: 'Realizar pedido', total: 'Total', empty: 'Tu carrito está vacío', remove: 'Quitar', login: 'Iniciar sesión', register: 'Crear cuenta', logout: 'Cerrar sesión', email: 'Correo', password: 'Contraseña', name: 'Nombre completo', phone: 'Teléfono', address: 'Dirección de entrega', city: 'Ciudad', payment: 'Pago', payCard: 'Tarjeta (Razorpay test)', payCod: 'Contra reembolso', cardName: 'Nombre en la tarjeta', cardNum: 'Número de tarjeta', cardExp: 'MM/AA', cardCvc: 'CVC', orderPlaced: '¡Pedido realizado!', orderNo: 'Pedido', thanks: 'Gracias por tu compra', viewOrders: 'Mis pedidos', continue: 'Seguir comprando', myOrders: 'Mis pedidos', myProfile: 'Perfil', save: 'Guardar', status: 'Estado', date: 'Fecha', items: 'artículos', account: 'Cuenta', subtotal: 'Subtotal', proceed: 'Ir a pagar', required: 'Completa todos los campos', orderHistory: 'Historial de pedidos', noOrders: 'Aún no hay pedidos', confirm: 'Confirmar y pagar', summary: 'Resumen del pedido' }
+    en: { cart: 'Cart', checkout: 'Checkout', placeOrder: 'Place order', total: 'Total', empty: 'Your cart is empty', remove: 'Remove', login: 'Log in', register: 'Create account', logout: 'Log out', email: 'Email', password: 'Password', name: 'Full name', phone: 'Phone', address: 'Delivery address', city: 'City', payment: 'Payment', payCard: 'Card (Razorpay test)', payCod: 'Cash on delivery', cardName: 'Name on card', cardNum: 'Card number', cardExp: 'MM/YY', cardCvc: 'CVC', orderPlaced: 'Order placed!', orderNo: 'Order', thanks: 'Thank you for your purchase', viewOrders: 'View my orders', continue: 'Continue shopping', myOrders: 'My orders', myProfile: 'Profile', save: 'Save', status: 'Status', date: 'Date', items: 'items', account: 'Account', subtotal: 'Subtotal', delivery: 'Delivery', free: 'Free', proceed: 'Proceed to checkout', required: 'Please fill in all fields', orderHistory: 'Order history', noOrders: 'No orders yet', confirm: 'Confirm & pay', summary: 'Order summary' },
+    ru: { cart: 'Корзина', checkout: 'Оформление', placeOrder: 'Оформить заказ', total: 'Итого', empty: 'Корзина пуста', remove: 'Убрать', login: 'Вход', register: 'Регистрация', logout: 'Выйти', email: 'Почта', password: 'Пароль', name: 'Имя', phone: 'Телефон', address: 'Адрес доставки', city: 'Город', payment: 'Оплата', payCard: 'Карта (Razorpay test)', payCOD: 'При получении', payCod: 'При получении', cardName: 'Имя на карте', cardNum: 'Номер карты', cardExp: 'ММ/ГГ', cardCvc: 'CVC', orderPlaced: 'Заказ оформлен!', orderNo: 'Заказ', thanks: 'Спасибо за покупку', viewOrders: 'Мои заказы', continue: 'Продолжить покупки', myOrders: 'Мои заказы', myProfile: 'Профиль', save: 'Сохранить', status: 'Статус', date: 'Дата', items: 'товаров', account: 'Кабинет', subtotal: 'Сумма', delivery: 'Доставка', free: 'Бесплатно', proceed: 'Перейти к оформлению', required: 'Заполните все поля', orderHistory: 'История заказов', noOrders: 'Заказов пока нет', confirm: 'Подтвердить и оплатить', summary: 'Ваш заказ' },
+    es: { cart: 'Carrito', checkout: 'Pagar', placeOrder: 'Realizar pedido', total: 'Total', empty: 'Tu carrito está vacío', remove: 'Quitar', login: 'Iniciar sesión', register: 'Crear cuenta', logout: 'Cerrar sesión', email: 'Correo', password: 'Contraseña', name: 'Nombre completo', phone: 'Teléfono', address: 'Dirección de entrega', city: 'Ciudad', payment: 'Pago', payCard: 'Tarjeta (Razorpay test)', payCod: 'Contra reembolso', cardName: 'Nombre en la tarjeta', cardNum: 'Número de tarjeta', cardExp: 'MM/AA', cardCvc: 'CVC', orderPlaced: '¡Pedido realizado!', orderNo: 'Pedido', thanks: 'Gracias por tu compra', viewOrders: 'Mis pedidos', continue: 'Seguir comprando', myOrders: 'Mis pedidos', myProfile: 'Perfil', save: 'Guardar', status: 'Estado', date: 'Fecha', items: 'artículos', account: 'Cuenta', subtotal: 'Subtotal', delivery: 'Envío', free: 'Gratis', proceed: 'Ir a pagar', required: 'Completa todos los campos', orderHistory: 'Historial de pedidos', noOrders: 'Aún no hay pedidos', confirm: 'Confirmar y pagar', summary: 'Resumen del pedido' }
   };
-  function loc() { try { return localStorage.getItem('locale') || 'en'; } catch (e) { return 'en'; } }
+  function detectLocale() {
+    var saved = null;
+    try { saved = localStorage.getItem('califnco-locale') || localStorage.getItem('locale'); } catch (e) {}
+    if (saved) return saved.indexOf('es') === 0 ? 'es' : (saved.indexOf('ru') === 0 ? 'ru' : 'en');
+    var langs = navigator.languages || [navigator.language || 'en'];
+    for (var i = 0; i < langs.length; i++) { var l = String(langs[i]).toLowerCase(); if (l.indexOf('ru') === 0) return 'ru'; if (l.indexOf('es') === 0) return 'es'; }
+    return 'en';
+  }
+  function loc() { return detectLocale(); }
   function t(k) { var o = T[loc()] || T.en; return o[k] || T.en[k] || k; }
-  function money(n) { return '₹' + Number(n || 0).toLocaleString('en-IN'); }
+  var CURR = { en: { sym: '$', rate: 0.012, after: false, l: 'en-US' }, ru: { sym: '₽', rate: 1.08, after: true, l: 'ru-RU' }, es: { sym: 'MX$', rate: 0.22, after: false, l: 'es-MX' } };
+  var DELIVERY = [
+    { id: 'post', cost: 499, name: { en: 'Standard Post', ru: 'Почта', es: 'Correo postal' }, eta: { en: '5–7 days', ru: '5–7 дней', es: '5–7 días' } },
+    { id: 'dhl', cost: 1999, name: { en: 'DHL Express', ru: 'DHL экспресс', es: 'DHL Express' }, eta: { en: '1–2 days', ru: '1–2 дня', es: '1–2 días' } },
+    { id: 'fedex', cost: 2499, name: { en: 'FedEx', ru: 'FedEx', es: 'FedEx' }, eta: { en: '2–3 days', ru: '2–3 дня', es: '2–3 días' } },
+    { id: 'pickup', cost: 0, name: { en: 'Store Pickup', ru: 'Самовывоз', es: 'Recoger en tienda' }, eta: { en: 'today', ru: 'сегодня', es: 'hoy' } }
+  ];
+  function money(n) { var c = CURR[loc()] || CURR.en; var v = Math.round((n || 0) * c.rate); var s = v.toLocaleString(c.l); return c.after ? s + ' ' + c.sym : c.sym + s; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&', '<': '<', '>': '>', '"': '"' }[c]; }); }
 
   // ---------- state ----------
@@ -144,11 +159,22 @@
       '<h3 style="font-family:Fraunces,serif;margin:6px 0 14px">' + t('summary') + '</h3>' +
       '<div style="background:' + C.mist + ';border-radius:12px;padding:14px 16px;margin-bottom:18px">' +
         cart().map(function (it) { return '<div style="display:flex;justify-content:space-between;padding:3px 0"><span>' + esc(it.name) + ' ×' + it.qty + '</span><b>' + money(it.price * it.qty) + '</b></div>'; }).join('') +
-        '<div style="display:flex;justify-content:space-between;border-top:1px solid ' + C.line + ';margin-top:8px;padding-top:8px;font-size:18px"><span>' + t('total') + '</span><b style="font-family:Fraunces,serif">' + money(total) + '</b></div>' +
+        '<div style="display:flex;justify-content:space-between;padding:3px 0"><span>' + t('subtotal') + '</span><b>' + money(total) + '</b></div>' +
+        '<div style="display:flex;justify-content:space-between;padding:3px 0"><span>' + t('delivery') + '</span><b id="ck-delcost">' + money(DELIVERY[0].cost) + '</b></div>' +
+        '<div style="display:flex;justify-content:space-between;border-top:1px solid ' + C.line + ';margin-top:8px;padding-top:8px;font-size:18px"><span>' + t('total') + '</span><b id="ck-total" style="font-family:Fraunces,serif">' + money(total + DELIVERY[0].cost) + '</b></div>' +
       '</div>' +
       '<h3 style="font-family:Fraunces,serif;margin:6px 0 12px">' + t('address') + '</h3>' +
       '<div class="f"><label>' + t('address') + '</label><input id="ck-addr" placeholder="Street, building"></div>' +
       '<div class="f"><label>' + t('city') + '</label><input id="ck-city"></div>' +
+      '<h3 style="font-family:Fraunces,serif;margin:14px 0 12px">' + t('delivery') + '</h3>' +
+      '<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">' +
+        DELIVERY.map(function (d, i) {
+          return '<label style="display:flex;gap:10px;align-items:center;border:1px solid ' + C.line + ';border-radius:10px;padding:12px;cursor:pointer">' +
+            '<input type="radio" name="ck-del" value="' + d.id + '"' + (i === 0 ? ' checked' : '') + ' onchange="__delChange()">' +
+            '<span style="flex:1"><b>' + esc(d.name[loc()] || d.name.en) + '</b><div style="color:' + C.muted + ';font-size:12px">' + esc(d.eta[loc()] || d.eta.en) + '</div></span>' +
+            '<b>' + (d.cost ? money(d.cost) : t('free')) + '</b></label>';
+        }).join('') +
+      '</div>' +
       '<h3 style="font-family:Fraunces,serif;margin:14px 0 12px">' + t('payment') + '</h3>' +
       '<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">' +
         '<label style="display:flex;gap:10px;align-items:center;border:1px solid ' + C.line + ';border-radius:10px;padding:12px;cursor:pointer"><input type="radio" name="ck-pay" value="card" checked onchange="__payToggle()"> ' + t('payCard') + '</label>' +
@@ -169,11 +195,23 @@
     var v = document.querySelector('input[name="ck-pay"]:checked').value;
     document.getElementById('ck-card').style.display = v === 'card' ? 'block' : 'none';
   };
-  window.__placeOrder = async function (total) {
+  function selectedDelivery() {
+    var el = document.querySelector('input[name="ck-del"]:checked');
+    var id = el ? el.value : DELIVERY[0].id;
+    return DELIVERY.filter(function (d) { return d.id === id; })[0] || DELIVERY[0];
+  }
+  window.__delChange = function () {
+    var d = selectedDelivery();
+    var subtotal = cart().reduce(function (a, b) { return a + b.price * b.qty; }, 0);
+    var dc = document.getElementById('ck-delcost'); if (dc) dc.textContent = d.cost ? money(d.cost) : t('free');
+    var tt = document.getElementById('ck-total'); if (tt) tt.textContent = money(subtotal + d.cost);
+  };
+  window.__placeOrder = async function (subtotal) {
     var err = document.getElementById('ck-err'); err.textContent = '';
     var addr = document.getElementById('ck-addr').value.trim();
     var city = document.getElementById('ck-city').value.trim();
     var pay = document.querySelector('input[name="ck-pay"]:checked').value;
+    var del = selectedDelivery();
     if (!addr || !city) { err.textContent = t('required'); return; }
     if (pay === 'card') {
       var cn = document.getElementById('ck-cnum').value.replace(/\s/g, '');
@@ -182,7 +220,8 @@
     try {
       err.textContent = '…';
       var items = cart().map(function (c) { return { productId: c.id, qty: c.qty }; });
-      var order = await api('/orders', { method: 'POST', body: { items: items, type: 'retail', address: addr + ', ' + city, payment: { method: pay } } });
+      var total = subtotal + del.cost;
+      var order = await api('/orders', { method: 'POST', body: { items: items, type: 'retail', address: addr + ', ' + city, delivery: (del.name[loc()] || del.name.en), deliveryCost: del.cost, payment: { method: pay } } });
       if (pay === 'card') {
         var po = await api('/payments/order', { method: 'POST', body: { amount: total } });
         await api('/payments/verify', { method: 'POST', body: { razorpayOrderId: po.razorpayOrderId, razorpayPaymentId: 'pay_' + Date.now(), razorpaySignature: 'sig', orderId: order.id } });

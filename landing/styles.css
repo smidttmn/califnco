@@ -1348,3 +1348,8 @@ html,body{overflow-x:clip}
 
 /* Store: cart badge in header */
 .header__badge{position:absolute;top:-7px;right:-7px;background:#dc2626;color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+
+/* Product card: prominent buttons + price row */
+.product__price-row{margin:2px 0 10px}
+.product__actions{display:flex;gap:8px;margin-top:auto}
+.product__actions .btn{flex:1;text-align:center;padding:10px 8px;border-radius:10px;font-weight:600;font-size:13px}

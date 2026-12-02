@@ -1,6 +1,6 @@
 // i18n — English (default), Russian, Mexican Spanish. No hardcoded UI strings.
 const I18N = {
-  locale: localStorage.getItem('locale') || 'en',
+  locale: (function () { try { var s = localStorage.getItem('locale'); if (s) return s; } catch (e) {} var ls = navigator.languages || [navigator.language || 'en']; for (var i = 0; i < ls.length; i++) { var l = String(ls[i]).toLowerCase(); if (l.indexOf('ru') === 0) return 'ru'; if (l.indexOf('es') === 0) return 'es'; } return 'en'; })(),
   set(l) { this.locale = l; localStorage.setItem('locale', l); document.documentElement.lang = l; render(); },
   t(k) { return (T[this.locale] && T[this.locale][k]) || T.en[k] || k; },
 };
@@ -25,7 +25,7 @@ const T = {
     language: 'Language', darkMode: 'Dark mode', myAddresses: 'My addresses', addAddress: 'Add address',
     items: 'items', viewAll: 'View all', loading: 'Loading…', error: 'Something went wrong',
     welcome: 'Welcome', downloadApp: 'Download App', adminPanel: 'Admin Panel', profileSaved: 'Profile saved',
-    deliveryMap: 'Delivery map', mapNote: 'Delivery area shown on OpenStreetMap (open-source, no API key).',
+    deliveryMap: 'Delivery map', mapNote: 'Delivery area shown on OpenStreetMap (open-source, no API key).', delivery: 'Delivery method', deliveryFree: 'Free',
   },
   ru: {
     brand: 'Califnco', tagline: 'Чистая вода, умная жизнь',
@@ -46,7 +46,7 @@ const T = {
     language: 'Язык', darkMode: 'Тёмная тема', myAddresses: 'Мои адреса', addAddress: 'Добавить адрес',
     items: 'товаров', viewAll: 'Показать все', loading: 'Загрузка…', error: 'Что-то пошло не так',
     welcome: 'Добро пожаловать', downloadApp: 'Скачать приложение', adminPanel: 'Админ-панель', profileSaved: 'Профиль сохранён',
-    deliveryMap: 'Карта доставки', mapNote: 'Зона доставки показана на OpenStreetMap (открытые данные, без API-ключа).',
+    deliveryMap: 'Карта доставки', mapNote: 'Зона доставки показана на OpenStreetMap (открытые данные, без API-ключа).', delivery: 'Способ доставки', deliveryFree: 'Бесплатно',
   },
   es: {
     brand: 'Califnco', tagline: 'Agua pura, vida inteligente',
@@ -67,6 +67,6 @@ const T = {
     language: 'Idioma', darkMode: 'Modo oscuro', myAddresses: 'Mis direcciones', addAddress: 'Agregar dirección',
     items: 'artículos', viewAll: 'Ver todo', loading: 'Cargando…', error: 'Algo salió mal',
     welcome: 'Bienvenido', downloadApp: 'Descargar app', adminPanel: 'Panel de admin', profileSaved: 'Perfil guardado',
-    deliveryMap: 'Mapa de entrega', mapNote: 'Zona de entrega mostrada en OpenStreetMap (código abierto, sin API key).',
+    deliveryMap: 'Mapa de entrega', mapNote: 'Zona de entrega mostrada en OpenStreetMap (código abierto, sin API key).', delivery: 'Método de envío', deliveryFree: 'Gratis',
   },
 };

@@ -5,7 +5,14 @@ const state = {
 };
 const t = (k) => I18N.t(k);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const money = (n) => '₹' + Number(n || 0).toLocaleString('en-IN');
+const CURR = { en: { sym: '$', rate: 0.012, after: false, l: 'en-US' }, ru: { sym: '₽', rate: 1.08, after: true, l: 'ru-RU' }, es: { sym: 'MX$', rate: 0.22, after: false, l: 'es-MX' } };
+const DELIVERY = [
+  { id: 'post', cost: 499, name: { en: 'Standard Post', ru: 'Почта', es: 'Correo postal' } },
+  { id: 'dhl', cost: 1999, name: { en: 'DHL Express', ru: 'DHL экспресс', es: 'DHL Express' } },
+  { id: 'fedex', cost: 2499, name: { en: 'FedEx', ru: 'FedEx', es: 'FedEx' } },
+  { id: 'pickup', cost: 0, name: { en: 'Store Pickup', ru: 'Самовывоз', es: 'Recoger en tienda' } }
+];
+const money = (n) => { const c = CURR[I18N.locale] || CURR.en; const v = Math.round((n || 0) * c.rate); const s = v.toLocaleString(c.l); return c.after ? s + ' ' + c.sym : c.sym + s; };
 
 function saveCart() { localStorage.setItem('cart', JSON.stringify(state.cart)); document.getElementById('cart-count').textContent = state.cart.reduce((a, b) => a + b.qty, 0); }
 function toast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2200); }
@@ -166,25 +173,43 @@ function viewCheckout(app) {
         src="https://www.openstreetmap.org/export/embed.html?bbox=-99.20%2C19.35%2C-99.05%2C19.50&layer=mapnik&marker=19.4326%2C-99.1332"></iframe>
       <div class="muted">${t('mapNote')}</div>
     </div>
-    <div class="row spread"><h3>${t('total')} (${state.cart.length} ${t('items')})</h3><div class="price">${money(total)}</div></div>
+    <div class="field"><label>${t('delivery')}</label>
+      <select id="delivery" onchange="recalcCheckoutTotal(${total})">
+        ${DELIVERY.map((d, i) => `<option value="${d.id}" data-cost="${d.cost}"${i === 0 ? ' selected' : ''}>${d.name[I18N.locale] || d.name.en} — ${d.cost ? money(d.cost) : t('deliveryFree')}</option>`).join('')}
+      </select>
+    </div>
+    <div class="row spread"><h3>${t('total')} (${state.cart.length} ${t('items')})</h3><div class="price" id="ck-total">${money(total + DELIVERY[0].cost)}</div></div>
     <button class="btn block" style="margin-top:12px" onclick="placeOrder('${type}',${total})">${t('placeOrder')}</button>
     <button class="btn ghost block" style="margin-top:8px" onclick="payAndOrder('${type}',${total})">${t('payNow')}</button></div>`;
 }
-async function placeOrder(type, total, payment) {
+function getDelivery() {
+  const el = document.getElementById('delivery');
+  const id = el ? el.value : DELIVERY[0].id;
+  return DELIVERY.filter(d => d.id === id)[0] || DELIVERY[0];
+}
+function recalcCheckoutTotal(subtotal) {
+  const d = getDelivery();
+  const el = document.getElementById('ck-total');
+  if (el) el.textContent = money(subtotal + d.cost);
+}
+async function placeOrder(type, subtotal, payment) {
   try {
     const items = state.cart.map(c => ({ productId: c.id, qty: c.qty }));
-    const order = await API.createOrder({ items, type, address: v('address'), payment });
+    const d = getDelivery();
+    const order = await API.createOrder({ items, type, address: v('address'), delivery: (d.name[I18N.locale] || d.name.en), deliveryCost: d.cost, payment });
     state.cart = []; saveCart();
     if (state.user) await API.notifyEmail({ to: state.user.email, subject: t('orderPlaced'), body: t('order') + ' ' + order.id }).catch(() => {});
     toast(t('orderPlaced')); go('orders');
   } catch (e) { toast(e.message); }
 }
-async function payAndOrder(type, total) {
+async function payAndOrder(type, subtotal) {
   try {
+    const d = getDelivery();
+    const total = subtotal + d.cost;
     const pay = await API.payOrder(total);
     toast(t('payment') + '…');
     await API.verifyPayment({ razorpayOrderId: pay.razorpayOrderId, razorpayPaymentId: 'pay_' + Date.now(), razorpaySignature: 'sig' });
-    await placeOrder(type, total, { method: 'razorpay', id: pay.razorpayOrderId });
+    await placeOrder(type, subtotal, { method: 'razorpay', id: pay.razorpayOrderId });
   } catch (e) { toast(e.message); }
 }
 

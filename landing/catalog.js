@@ -23,9 +23,18 @@
     checkout: { en: 'Checkout', ru: 'Оформить заказ', es: 'Pagar' },
     viewCart: { en: 'View cart', ru: 'Корзина', es: 'Carrito' }
   };
-  function loc() { try { return localStorage.getItem('locale') || 'en'; } catch (e) { return 'en'; } }
+  function detectLocale() {
+    var saved = null;
+    try { saved = localStorage.getItem('califnco-locale') || localStorage.getItem('locale'); } catch (e) {}
+    if (saved) return saved.indexOf('es') === 0 ? 'es' : (saved.indexOf('ru') === 0 ? 'ru' : 'en');
+    var langs = navigator.languages || [navigator.language || 'en'];
+    for (var i = 0; i < langs.length; i++) { var l = String(langs[i]).toLowerCase(); if (l.indexOf('ru') === 0) return 'ru'; if (l.indexOf('es') === 0) return 'es'; }
+    return 'en';
+  }
+  function loc() { return detectLocale(); }
   function t(o) { return (o && (o[loc()] || o.en)) || ''; }
-  function money(n) { return '₹' + Number(n || 0).toLocaleString('en-IN'); }
+  var CURR = { en: { sym: '$', rate: 0.012, after: false, l: 'en-US' }, ru: { sym: '₽', rate: 1.08, after: true, l: 'ru-RU' }, es: { sym: 'MX$', rate: 0.22, after: false, l: 'es-MX' } };
+  function money(n) { var c = CURR[loc()] || CURR.en; var v = Math.round((n || 0) * c.rate); var s = v.toLocaleString(c.l); return c.after ? s + ' ' + c.sym : c.sym + s; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&', '<': '<', '>': '>', '"': '"' }[c]; }); }
   function catLabel(c) { for (var i = 0; i < CATS.length; i++) if (CATS[i][0] === c) return t(CATS[i][1]); return c; }
 
@@ -119,14 +128,19 @@
       return '<article class="product" onclick="window.__lcOpen(\'' + esc(p.id) + '\')" style="cursor:pointer">' +
         '<div class="product__art"><img class="product__img" src="/app/' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'img/landing-product-1.jpg\'"></div>' +
         '<h3 class="product__name">' + esc(p.name) + '</h3>' +
-        '<div class="product__row"><span class="product__price">' + money(p.price) + '</span>' +
-        '<button class="btn btn--dark btn--sm" type="button" onclick="event.stopPropagation();window.__lcAdd(\'' + esc(p.id) + '\')">' + t(LBL.add) + '</button></div>' +
+        '<div class="product__price-row"><span class="product__price">' + money(p.price) + '</span></div>' +
+        '<div class="product__actions">' +
+          '<button class="btn btn--dark btn--sm" type="button" onclick="event.stopPropagation();window.__lcAdd(\'' + esc(p.id) + '\')">' + t(LBL.add) + '</button>' +
+          '<button class="btn btn--primary btn--sm" type="button" onclick="event.stopPropagation();window.__lcBuy(\'' + esc(p.id) + '\')">' + t(LBL.buy) + '</button>' +
+        '</div>' +
         '</article>';
     }).join('');
     updateCartBadge();
   }
 
   window.__lcAdd = function (id) { addToCart(id, 1); };
+  window.__lcBuy = function (id) { addToCart(id, 1); if (window.__storeCheckout) window.__storeCheckout(); else openModal(id); };
+  window.__lcRefresh = function () { boot(); };
 
   function boot() {
     fetch(API + '/products?locale=' + loc()).then(function (r) { return r.json(); }).then(function (prods) {

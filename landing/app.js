@@ -460,7 +460,11 @@
   function detectLocale() {
     try {
       var saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved && I18N[saved]) return saved;
+      if (saved) {
+        // normalize to the I18N key set (en | ru | es-MX); respect the user's saved choice
+        var code = saved.indexOf('es') === 0 ? 'es-MX' : (saved.indexOf('ru') === 0 ? 'ru' : 'en');
+        if (I18N[code]) return code;
+      }
     } catch (err) { /* storage unavailable — fall through */ }
 
     var langs = navigator.languages || [navigator.language || 'en'];
@@ -490,6 +494,9 @@
     try {
       window.localStorage.setItem(STORAGE_KEY, code);
     } catch (err) { /* ignore */ }
+    // Keep catalog + store in sync: re-fetch localized product names + prices
+    if (window.__lcRefresh) window.__lcRefresh();
+    if (window.__storeRefresh) window.__storeRefresh();
   }
 
   /* ---------------- Header / mobile menu ---------------- */
