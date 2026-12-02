@@ -21,7 +21,7 @@
 ## 📦 Шаг 1 — Загрузить видео и исходники на Google Drive
 
 1. Загрузи на Google Drive:
-   - `docs/video/califnco-submission-sync.mp4` — **живое видео** (обязательно).
+   - `docs/video/califnco-submission-sync-v2.mp4` — **живое видео** (обязательно, новое UI).
    - `docs/Califnco-source.zip` — исходники проекта.
    - `android/Califnco.apk` — новый APK (с иконками).
 2. Для **каждого** файла/папки: правый клик → **Доступ** → «Все, у кого есть ссылка» → **Читатель**.
