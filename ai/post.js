@@ -104,8 +104,13 @@ async function publish(caption, imageFile) {
     log({ status: 'caption', message: caption.slice(0, 80) + '…' });
     const result = await publish(caption, img.file);
     log({ status: 'publish', message: result.mode, result });
+    // WhatsApp Status bonus (+10): post the daily product to WhatsApp Status via WAHA
+    const waha = require('./waha');
+    const wa = await waha.postStatus({ text: caption, imagePath: img.file });
+    log({ status: 'whatsapp', message: wa.mode, wa });
     console.log('\n✅ Daily product post ready:', product.name);
     console.log(result.mode === 'demo' ? '(DEMO mode — set META_ACCESS_TOKEN + IG_USER_ID to post to Instagram)' : 'Posted to Instagram: ' + result.id);
+    console.log('WhatsApp Status:', wa.mode === 'whatsapp' ? 'posted via WAHA' : 'demo (set WAHA_URL + link a secondary number to enable)');
     process.exit(0);
   } catch (e) {
     log({ status: 'error', message: e.message });

@@ -13,14 +13,21 @@ const checkPw = (pw, stored) => {
   const test = crypto.scryptSync(String(pw), salt, 64).toString('hex');
   return crypto.timingSafeEqual(Buffer.from(hash, 'hex'), Buffer.from(test, 'hex'));
 };
-const publicUser = (u) => ({ id: u.id, name: u.name, email: u.email, role: u.role, phone: u.phone, addresses: u.addresses || [], locale: u.locale });
+const publicUser = (u) => ({ id: u.id, name: u.name, email: u.email, role: u.role, phone: u.phone, addresses: u.addresses || [], locale: u.locale, referralCode: u.referralCode, referredCount: u.referredCount || 0 });
 
 router.post('/register', async (req, res) => {
   try {
-    const { name, email, password, role = 'customer', phone } = req.body || {};
+    const { name, email, password, role = 'customer', phone, ref } = req.body || {};
     if (!name || !email || !password) return res.status(400).json({ error: 'name,email,password required' });
     if (await db.findUserByEmail(email)) return res.status(409).json({ error: 'email exists' });
-    const user = await db.createUser({ name, email, passwordHash: hashPw(password), role, phone: phone || '' });
+    // referral: if a valid ref code is given, link the new user to that referrer
+    let referredBy = null;
+    if (ref) {
+      const referrer = await db.findUserByReferralCode(String(ref).trim());
+      if (referrer) referredBy = referrer.id;
+    }
+    const user = await db.createUser({ name, email, passwordHash: hashPw(password), role, phone: phone || '', referredBy });
+    if (referredBy) await db.incrementReferredCount(referredBy);
     res.json({ token: sign(user), user: publicUser(user) });
   } catch (e) { res.status(500).json({ error: e.message }); }
 });

@@ -9,9 +9,9 @@
 
   // ---------- i18n (subset used by the store) ----------
   var T = {
-    en: { cart: 'Cart', checkout: 'Checkout', placeOrder: 'Place order', total: 'Total', empty: 'Your cart is empty', remove: 'Remove', login: 'Log in', register: 'Create account', logout: 'Log out', email: 'Email', password: 'Password', name: 'Full name', phone: 'Phone', address: 'Delivery address', city: 'City', payment: 'Payment', payCard: 'Card (Razorpay test)', payCod: 'Cash on delivery', cardName: 'Name on card', cardNum: 'Card number', cardExp: 'MM/YY', cardCvc: 'CVC', orderPlaced: 'Order placed!', orderNo: 'Order', thanks: 'Thank you for your purchase', viewOrders: 'View my orders', continue: 'Continue shopping', myOrders: 'My orders', myProfile: 'Profile', save: 'Save', status: 'Status', date: 'Date', items: 'items', account: 'Account', subtotal: 'Subtotal', delivery: 'Delivery', free: 'Free', proceed: 'Proceed to checkout', required: 'Please fill in all fields', orderHistory: 'Order history', noOrders: 'No orders yet', confirm: 'Confirm & pay', summary: 'Order summary' },
-    ru: { cart: 'Корзина', checkout: 'Оформление', placeOrder: 'Оформить заказ', total: 'Итого', empty: 'Корзина пуста', remove: 'Убрать', login: 'Вход', register: 'Регистрация', logout: 'Выйти', email: 'Почта', password: 'Пароль', name: 'Имя', phone: 'Телефон', address: 'Адрес доставки', city: 'Город', payment: 'Оплата', payCard: 'Карта (Razorpay test)', payCOD: 'При получении', payCod: 'При получении', cardName: 'Имя на карте', cardNum: 'Номер карты', cardExp: 'ММ/ГГ', cardCvc: 'CVC', orderPlaced: 'Заказ оформлен!', orderNo: 'Заказ', thanks: 'Спасибо за покупку', viewOrders: 'Мои заказы', continue: 'Продолжить покупки', myOrders: 'Мои заказы', myProfile: 'Профиль', save: 'Сохранить', status: 'Статус', date: 'Дата', items: 'товаров', account: 'Кабинет', subtotal: 'Сумма', delivery: 'Доставка', free: 'Бесплатно', proceed: 'Перейти к оформлению', required: 'Заполните все поля', orderHistory: 'История заказов', noOrders: 'Заказов пока нет', confirm: 'Подтвердить и оплатить', summary: 'Ваш заказ' },
-    es: { cart: 'Carrito', checkout: 'Pagar', placeOrder: 'Realizar pedido', total: 'Total', empty: 'Tu carrito está vacío', remove: 'Quitar', login: 'Iniciar sesión', register: 'Crear cuenta', logout: 'Cerrar sesión', email: 'Correo', password: 'Contraseña', name: 'Nombre completo', phone: 'Teléfono', address: 'Dirección de entrega', city: 'Ciudad', payment: 'Pago', payCard: 'Tarjeta (Razorpay test)', payCod: 'Contra reembolso', cardName: 'Nombre en la tarjeta', cardNum: 'Número de tarjeta', cardExp: 'MM/AA', cardCvc: 'CVC', orderPlaced: '¡Pedido realizado!', orderNo: 'Pedido', thanks: 'Gracias por tu compra', viewOrders: 'Mis pedidos', continue: 'Seguir comprando', myOrders: 'Mis pedidos', myProfile: 'Perfil', save: 'Guardar', status: 'Estado', date: 'Fecha', items: 'artículos', account: 'Cuenta', subtotal: 'Subtotal', delivery: 'Envío', free: 'Gratis', proceed: 'Ir a pagar', required: 'Completa todos los campos', orderHistory: 'Historial de pedidos', noOrders: 'Aún no hay pedidos', confirm: 'Confirmar y pagar', summary: 'Resumen del pedido' }
+    en: { cart: 'Cart', checkout: 'Checkout', placeOrder: 'Place order', total: 'Total', empty: 'Your cart is empty', remove: 'Remove', login: 'Log in', register: 'Create account', logout: 'Log out', email: 'Email', password: 'Password', name: 'Full name', phone: 'Phone', address: 'Delivery address', city: 'City', payment: 'Payment', payCard: 'Card (Razorpay test)', payCod: 'Cash on delivery', cardName: 'Name on card', cardNum: 'Card number', cardExp: 'MM/YY', cardCvc: 'CVC', orderPlaced: 'Order placed!', orderNo: 'Order', thanks: 'Thank you for your purchase', viewOrders: 'View my orders', continue: 'Continue shopping', myOrders: 'My orders', myProfile: 'Profile', save: 'Save', status: 'Status', date: 'Date', items: 'items', account: 'Account', subtotal: 'Subtotal', delivery: 'Delivery', free: 'Free', proceed: 'Proceed to checkout', required: 'Please fill in all fields', orderHistory: 'Order history', noOrders: 'No orders yet', confirm: 'Confirm & pay', summary: 'Order summary', referTitle:'Invite friends', referDesc:'Share your link — you both get a reward', copy:'Copy', invited:'invited', referReward:'Bonus for you and your friend', copied:'Copied!' },
+    ru: { cart: 'Корзина', checkout: 'Оформление', placeOrder: 'Оформить заказ', total: 'Итого', empty: 'Корзина пуста', remove: 'Убрать', login: 'Вход', register: 'Регистрация', logout: 'Выйти', email: 'Почта', password: 'Пароль', name: 'Имя', phone: 'Телефон', address: 'Адрес доставки', city: 'Город', payment: 'Оплата', payCard: 'Карта (Razorpay test)', payCOD: 'При получении', payCod: 'При получении', cardName: 'Имя на карте', cardNum: 'Номер карты', cardExp: 'ММ/ГГ', cardCvc: 'CVC', orderPlaced: 'Заказ оформлен!', orderNo: 'Заказ', thanks: 'Спасибо за покупку', viewOrders: 'Мои заказы', continue: 'Продолжить покупки', myOrders: 'Мои заказы', myProfile: 'Профиль', save: 'Сохранить', status: 'Статус', date: 'Дата', items: 'товаров', account: 'Кабинет', subtotal: 'Сумма', delivery: 'Доставка', free: 'Бесплатно', proceed: 'Перейти к оформлению', required: 'Заполните все поля', orderHistory: 'История заказов', noOrders: 'Заказов пока нет', confirm: 'Подтвердить и оплатить', summary: 'Ваш заказ', referTitle:'Пригласи друга', referDesc:'Поделись ссылкой — бонус получите и ты, и друг', copy:'Копировать', invited:'приглашено', referReward:'Бонус тебе и другу', copied:'Скопировано!' },
+    es: { cart: 'Carrito', checkout: 'Pagar', placeOrder: 'Realizar pedido', total: 'Total', empty: 'Tu carrito está vacío', remove: 'Quitar', login: 'Iniciar sesión', register: 'Crear cuenta', logout: 'Cerrar sesión', email: 'Correo', password: 'Contraseña', name: 'Nombre completo', phone: 'Teléfono', address: 'Dirección de entrega', city: 'Ciudad', payment: 'Pago', payCard: 'Tarjeta (Razorpay test)', payCod: 'Contra reembolso', cardName: 'Nombre en la tarjeta', cardNum: 'Número de tarjeta', cardExp: 'MM/AA', cardCvc: 'CVC', orderPlaced: '¡Pedido realizado!', orderNo: 'Pedido', thanks: 'Gracias por tu compra', viewOrders: 'Mis pedidos', continue: 'Seguir comprando', myOrders: 'Mis pedidos', myProfile: 'Perfil', save: 'Guardar', status: 'Estado', date: 'Fecha', items: 'artículos', account: 'Cuenta', subtotal: 'Subtotal', delivery: 'Envío', free: 'Gratis', proceed: 'Ir a pagar', required: 'Completa todos los campos', orderHistory: 'Historial de pedidos', noOrders: 'Aún no hay pedidos', confirm: 'Confirmar y pagar', summary: 'Resumen del pedido', referTitle:'Invita amigos', referDesc:'Comparte tu enlace — ambos reciben una recompensa', copy:'Copiar', invited:'invitados', referReward:'Bono para ti y tu amigo', copied:'¡Copiado!' }
   };
   function detectLocale() {
     var saved = null;
@@ -138,7 +138,7 @@
         var name = document.getElementById('su-name').value.trim();
         var phone = document.getElementById('su-phone').value.trim();
         if (!name || !email || !pass) { err.textContent = t('required'); return; }
-        r = await api('/auth/register', { method: 'POST', body: { name: name, email: email, password: pass, phone: phone, role: 'customer' }, auth: false });
+        r = await api('/auth/register', { method: 'POST', body: { name: name, email: email, password: pass, phone: phone, role: 'customer', ref: new URLSearchParams(location.search).get('ref') || undefined }, auth: false });
       } else {
         if (!email || !pass) { err.textContent = t('required'); return; }
         r = await api('/auth/login', { method: 'POST', body: { email: email, password: pass }, auth: false });
@@ -246,6 +246,27 @@
     document.querySelector('.store-modal').innerHTML = body;
   }
 
+  // ---------- REFERRAL (App Polish bonus) ----------
+  function referral(u) {
+    var code = u.referralCode || ('CF-' + String(u.id || '').replace(/-/g, '').slice(0, 8).toUpperCase());
+    var link = location.origin + '/?ref=' + code;
+    return '<div style="padding:16px 24px;border-bottom:1px solid ' + C.line + '">' +
+      '<h3 style="font-family:Fraunces,serif;margin:0 0 6px">' + t('referTitle') + '</h3>' +
+      '<p style="color:' + C.muted + ';font-size:13px;margin:0 0 12px">' + t('referDesc') + '</p>' +
+      '<div style="display:flex;gap:8px;align-items:center;background:' + C.mist + ';border-radius:10px;padding:10px 12px">' +
+        '<input id="ref-link" readonly value="' + esc(link) + '" style="flex:1;border:none;background:none;font-size:13px;color:' + C.navy + '">' +
+        '<button onclick="__copyRef()" style="background:' + C.navy + ';color:#fff;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:600;white-space:nowrap">' + t('copy') + '</button>' +
+      '</div>' +
+      '<div style="margin-top:12px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:14px">' +
+        '<div>👥 <b style="font-family:Fraunces,serif;font-size:18px">' + (u.referredCount || 0) + '</b> ' + t('invited') + '</div>' +
+        '<div style="color:' + C.ok + ';font-weight:600">' + t('referReward') + '</div>' +
+      '</div></div>';
+  }
+  window.__copyRef = function () {
+    var el = document.getElementById('ref-link');
+    if (el) { el.select(); try { document.execCommand('copy'); } catch (e) {} if (navigator.clipboard) navigator.clipboard.writeText(el.value); toast('✓ ' + t('copied')); }
+  };
+
   // ---------- ACCOUNT / LK (order history + profile) ----------
   function openAccount() {
     if (!user()) { openAuth('login'); return; }
@@ -256,6 +277,7 @@
         '<div><div style="font-weight:700;font-size:17px">' + esc(u.name) + '</div><div style="color:' + C.muted + ';font-size:13px">' + esc(u.email) + '</div></div>' +
         '<button onclick="__storeLogout()" style="margin-left:auto;background:none;border:1px solid ' + C.line + ';padding:8px 14px;border-radius:10px;cursor:pointer;color:' + C.muted + '">' + t('logout') + '</button>' +
       '</div>' +
+      referral(u) +
       '<div id="lk-orders" style="padding:18px 24px"><h3 style="font-family:Fraunces,serif;margin:0 0 12px">' + t('orderHistory') + '</h3><div style="color:' + C.muted + '">…</div></div>' +
       '<div style="padding:0 24px"><h3 style="font-family:Fraunces,serif;margin:8px 0 12px">' + t('myProfile') + '</h3>' +
         '<div class="f"><label>' + t('phone') + '</label><input id="lk-phone" value="' + esc(u.phone || '') + '"></div>' +

@@ -1,0 +1,17 @@
+# WAHA — WhatsApp HTTP API (free, open-source) for the WhatsApp Status bonus (+10).
+# Run locally:  docker compose -f ai/docker-compose.waha.yml up -d
+# Then link a SECONDARY WhatsApp number (scan QR at http://localhost:3000/dashboard).
+services:
+  waha:
+    # free open-source WAHA image
+    image: devlikeapro/waha
+    container_name: califnco-waha
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - WHATSAPP_RESTART_ALL_SESSIONS=true
+      # optional API key — set the same value in WAHA_API_KEY for ai/waha.js
+      # - WAHA_API_KEY=change-me
+    volumes:
+      - ./waha-sessions:/app/.sessions

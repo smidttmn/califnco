@@ -47,15 +47,24 @@ function memoryStore() {
 }
 
 // ---------- users ----------
-async function createUser({ name, email, passwordHash, role = 'customer', phone = '', locale = 'en' }) {
+async function createUser({ name, email, passwordHash, role = 'customer', phone = '', locale = 'en', referredBy = null }) {
   const id = uuid();
-  const rec = { id, name, email, passwordHash, role, phone, addresses: [], locale, createdAt: new Date().toISOString() };
+  const referralCode = 'CF-' + id.replace(/-/g, '').slice(0, 8).toUpperCase();
+  const rec = { id, name, email, passwordHash, role, phone, addresses: [], locale, referralCode, referredBy, referredCount: 0, createdAt: new Date().toISOString() };
   await init().collection('users').doc(id).set(rec);
   return rec;
 }
 async function findUserByEmail(email) {
   const snap = await init().collection('users').where('email', '==', email).get();
   return snap.docs[0] ? { id: snap.docs[0].id, ...snap.docs[0].data() } : null;
+}
+async function findUserByReferralCode(code) {
+  const snap = await init().collection('users').where('referralCode', '==', code).get();
+  return snap.docs[0] ? { id: snap.docs[0].id, ...snap.docs[0].data() } : null;
+}
+async function incrementReferredCount(userId) {
+  const u = await findUserById(userId);
+  if (u) await init().collection('users').doc(userId).update({ referredCount: (u.referredCount || 0) + 1 });
 }
 async function findUserById(id) {
   const d = await init().collection('users').doc(id).get();
@@ -134,7 +143,7 @@ async function listNotifications(userId) {
 
 module.exports = {
   init, usingFirestore: () => usingFirestore, uuid,
-  createUser, findUserByEmail, findUserById, updateUser,
+  createUser, findUserByEmail, findUserById, updateUser, findUserByReferralCode, incrementReferredCount,
   listProducts, getProduct, upsertProduct,
   createOrder, listOrders, getOrder, updateOrderStatus,
   createServiceBooking, listServiceBookings, updateServiceStatus,
