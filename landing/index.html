@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@300;400;500;600&display=swap">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261202">
   <script>document.documentElement.classList.add('js');</script>
   <script type="application/ld+json">
   {
@@ -63,6 +63,9 @@
         <a class="btn btn--ghost btn--sm header__login" href="/app/#/login">
           <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
           <span data-i18n="cta.login">Login</span>
+        </a>
+        <a class="btn btn--ghost btn--sm header__register" href="/app/#/register">
+          <span data-i18n="cta.register">Register</span>
         </a>
         <a class="btn btn--primary btn--sm header__download" href="/downloads/Califnco.apk" download>
           <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v11m0 0 4-4m-4 4-4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -381,7 +384,7 @@
       <nav class="footer__col" data-i18n-attr="aria-label=footer.colCompany">
         <h3 class="footer__heading" data-i18n="footer.colCompany">Company</h3>
         <ul class="footer__links">
-          <li><a href="/admin" data-i18n="footer.linkAdmin">Admin Panel</a></li>
+          <li><a href="/app/#/admin" data-i18n="footer.linkAdmin">Admin Panel</a></li>
           <li><a href="#support" data-i18n="footer.linkDealers">Dealer program</a></li>
           <li><a href="#support" data-i18n="footer.linkSupport">Service &amp; support</a></li>
         </ul>
@@ -408,6 +411,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=20261202"></script>
 </body>
 </html>
