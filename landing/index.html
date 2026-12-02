@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@300;400;500;600&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261206">
+  <link rel="stylesheet" href="styles.css?v=20261208">
   <script>document.documentElement.classList.add('js');</script>
   <script type="application/ld+json">
   {
@@ -60,12 +60,13 @@
 
       <div class="header__right">
         <div class="lang" data-lang-switch data-i18n-attr="aria-label=a11y.lang" role="group"></div>
-        <a class="btn btn--ghost btn--sm header__login" href="/app/#/login">
-          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-          <span data-i18n="cta.login">Login</span>
+        <a class="btn btn--ghost btn--sm header__cart" id="cart-btn" href="#cart" onclick="return false" style="position:relative">
+          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6h15l-1.5 9h-12z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M6 6 5 3H2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="9" cy="20" r="1.4" fill="currentColor"/><circle cx="18" cy="20" r="1.4" fill="currentColor"/></svg>
+          <span data-i18n="cta.cart">Cart</span><span id="cart-count" class="header__badge">0</span>
         </a>
-        <a class="btn btn--ghost btn--sm header__register" href="/app/#/register">
-          <span data-i18n="cta.register">Register</span>
+        <a class="btn btn--ghost btn--sm header__account" id="acc-btn" href="#account" onclick="return false">
+          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span id="acc-label" data-i18n="cta.login">Login</span>
         </a>
         <a class="btn btn--primary btn--sm header__download" href="/downloads/Califnco.apk" download>
           <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v11m0 0 4-4m-4 4-4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -412,7 +413,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=20261206"></script>
-  <script src="catalog.js?v=20261206"></script>
+  <script src="app.js?v=20261208"></script>
+  <script src="catalog.js?v=20261208"></script>
+  <script src="store.js?v=20261208"></script>
 </body>
 </html>

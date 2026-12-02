@@ -1345,3 +1345,6 @@ html,body{overflow-x:clip}
 /* Sticky filter bar (sticks right below the sticky header) + header stays on top */
 .site-header{z-index:120}
 #catalog-filters{position:sticky;top:74px;z-index:110;background:var(--bg,#F2F8F9);padding:14px 0 12px;margin-bottom:8px;box-shadow:0 6px 12px -10px rgba(6,43,58,.18)}
+
+/* Store: cart badge in header */
+.header__badge{position:absolute;top:-7px;right:-7px;background:#dc2626;color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 4px}

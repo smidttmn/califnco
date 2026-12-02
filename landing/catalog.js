@@ -44,7 +44,7 @@
   }
   function updateCartBadge() {
     var n = cart().reduce(function (a, b) { return a + b.qty; }, 0);
-    var el = document.getElementById('lc-cart-count'); if (el) el.textContent = n;
+    ['lc-cart-count', 'cart-count'].forEach(function (id) { var el = document.getElementById(id); if (el) el.textContent = n; });
   }
   function toast(msg) {
     var el = document.getElementById('lc-toast');
@@ -81,7 +81,7 @@
             '<button id="lc-add" class="btn btn--primary" style="background:#0B3B4D;color:#fff;border:none;padding:13px 22px;border-radius:12px;font-weight:600;cursor:pointer">' + t(LBL.add) + '</button>' +
             '<button id="lc-buy" class="btn" style="background:#21C0CE;color:#062B3A;border:none;padding:13px 22px;border-radius:12px;font-weight:600;cursor:pointer">' + t(LBL.buy) + '</button>' +
           '</div>' +
-          '<div style="margin-top:18px"><a href="/app/#/cart" style="color:#0B3B4D;font-weight:600;text-decoration:underline">→ ' + t(LBL.viewCart) + ' / ' + t(LBL.checkout) + '</a></div>' +
+          '<div style="margin-top:18px"><a href="#" onclick="window.__storeCart&&window.__storeCart();return false" style="color:#0B3B4D;font-weight:600;text-decoration:underline">→ ' + t(LBL.viewCart) + ' / ' + t(LBL.checkout) + '</a></div>' +
         '</div>' +
       '</div>';
     document.body.appendChild(wrap);
@@ -91,7 +91,7 @@
     document.getElementById('lc-minus').onclick = function () { setQ(qty - 1); };
     document.getElementById('lc-plus').onclick = function () { setQ(qty + 1); };
     document.getElementById('lc-add').onclick = function () { addToCart(id, qty); };
-    document.getElementById('lc-buy').onclick = function () { addToCart(id, qty); location.href = '/app/#/checkout'; };
+    document.getElementById('lc-buy').onclick = function () { addToCart(id, qty); closeModal(); if (window.__storeCheckout) window.__storeCheckout(); };
     document.getElementById('lc-close').onclick = closeModal;
     document.getElementById('lc-backdrop').onclick = closeModal;
   }
