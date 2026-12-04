@@ -1,0 +1,43 @@
+{
+  "name": "Califnco Daily AI Instagram Post",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": { "interval": [{ "field": "cronExpression", "expression": "0 9 * * *" }] }
+      },
+      "id": "sched-0900",
+      "name": "Schedule: daily 09:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [-220, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://10.1.72.123:8089/run",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [{ "name": "X-Trigger-Key", "value": "={{ $env.AI_TRIGGER_KEY }}" }]
+        },
+        "options": { "timeout": 300000 }
+      },
+      "id": "run-pipeline",
+      "name": "Run AI post pipeline",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [60, 0]
+    },
+    {
+      "parameters": { "url": "http://10.1.72.123:8089/last-log", "options": {} },
+      "id": "read-log",
+      "name": "Read post result",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [340, 0]
+    }
+  ],
+  "connections": {
+    "Schedule: daily 09:00": { "main": [[{ "node": "Run AI post pipeline", "type": "main", "index": 0 }]] },
+    "Run AI post pipeline": { "main": [[{ "node": "Read post result", "type": "main", "index": 0 }]] }
+  }
+}
