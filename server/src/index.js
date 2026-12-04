@@ -76,7 +76,9 @@ app.use('/api/notifications', require('./routes/notifications'));
 // Static: APK downloads + landing + admin
 const root = path.join(__dirname, '..', '..');
 app.use('/downloads', express.static(path.join(root, 'downloads'), {
-  setHeaders: (res) => res.setHeader('Content-Type', 'application/vnd.android.package-archive')
+  setHeaders: (res, filePath) => {
+    if (filePath.endsWith('.apk')) res.setHeader('Content-Type', 'application/vnd.android.package-archive');
+  }
 }));
 app.use('/admin', express.static(path.join(root, 'admin', 'dist')));
 // Product images served at root /img/products so the landing (/) and store (/app/)
