@@ -46,7 +46,7 @@ tr:last-child td{border-bottom:none}
 <div id="login" class="login">
   <div class="card">
     <h1>💧 Califnco</h1>
-    <p class="muted">Admin Panel — управление магазином</p>
+    <p class="muted">Admin Panel — store management</p>
     <div class="field"><label>Email</label><input id="email" type="email"></div>
     <div class="field"><label>Password</label><input id="password" type="password"></div>
     <button class="btn block" onclick="login()">Log in</button>
@@ -117,25 +117,25 @@ async function render(tab) {
   try {
     if (tab === 'orders') {
       const rows = await api('/orders?all=1');
-      el.innerHTML = `<h2 class="tabs-title">Заказы / Orders</h2>` + table(
+      el.innerHTML = `<h2 class="tabs-title">Orders</h2>` + table(
         ['#', 'Items', 'Total', 'Type', 'Status', 'Actions'],
         rows.map(o => [`<b>${o.id.slice(0,8)}</b>`, o.items.map(i => esc(i.name)+'×'+i.qty).join(', '), '₹'+Number(o.total).toLocaleString('en-IN'), o.type,
           `<span class="status ${o.status}">${o.status}</span>`,
           ['confirmed','shipped','delivered','cancelled'].map(s => `<button class="btn ghost sm" onclick="setOrder('${o.id}','${s}')">${s}</button>`).join(' ')]));
     } else if (tab === 'users') {
       const rows = await api('/users');
-      el.innerHTML = `<h2 class="tabs-title">Пользователи / Users</h2>` + table(
+      el.innerHTML = `<h2 class="tabs-title">Users</h2>` + table(
         ['Name', 'Email', 'Role', 'Phone', 'Locale', 'Registered'],
         rows.map(u => [esc(u.name), esc(u.email), `<span class="status confirmed">${esc(u.role)}</span>`, esc(u.phone||'—'), esc(u.locale||'—'), (u.createdAt||'').slice(0,10)]));
     } else if (tab === 'dealers') {
       const rows = await api('/dealers');
-      el.innerHTML = `<h2 class="tabs-title">Дилеры / Dealers</h2>` + table(
+      el.innerHTML = `<h2 class="tabs-title">Dealers</h2>` + table(
         ['Company', 'User', 'Status', 'Actions'],
         rows.map(d => [esc(d.company||'—'), esc(String(d.userId).slice(0,8)), `<span class="status ${d.status}">${d.status}</span>`,
           d.status === 'pending' ? `<button class="btn sm" onclick="setDealer('${d.id}','approved')">Approve</button> <button class="btn ghost sm" onclick="setDealer('${d.id}','rejected')">Reject</button>` : '—']));
     } else if (tab === 'service') {
       const rows = await api('/service?all=1');
-      el.innerHTML = `<h2 class="tabs-title">Сервис / Service desk</h2>` + table(
+      el.innerHTML = `<h2 class="tabs-title">Service desk</h2>` + table(
         ['Date', 'Address', 'Status', 'Actions'],
         rows.map(s => [esc(s.date), esc(s.address), `<span class="status ${s.status}">${s.status}</span>`,
           ['confirmed','delivered','cancelled'].map(x => `<button class="btn ghost sm" onclick="setService('${s.id}','${x}')">${x}</button>`).join(' ')]));
@@ -145,7 +145,7 @@ async function render(tab) {
 
 function table(head, rows) {
   return `<table><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${
-    rows.length ? rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('') : `<tr><td colspan="${head.length}" class="empty">Нет данных</td></tr>`
+    rows.length ? rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('') : `<tr><td colspan="${head.length}" class="empty">No data</td></tr>`
   }</tbody></table>`;
 }
 async function setOrder(id, status) { try { await api(`/orders/${id}/status`, { method: 'PATCH', body: { status } }); render('orders'); } catch (e) { alert(e.message); } }
