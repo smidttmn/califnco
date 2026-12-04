@@ -42,7 +42,9 @@ app.get('/api/admin/firestore-dump', auth, async (req, res) => {
     const fsdb = getFirestore();
     const out = {};
     for (const col of ['orders', 'users', 'products']) {
-      const snap = await fsdb.collection(col).limit(20).get();
+      let query = fsdb.collection(col);
+      if (col === 'orders') query = query.orderBy('createdAt', 'desc');
+      const snap = await query.limit(20).get();
       out[col] = snap.docs.map((d) => ({ _id: d.id, ...d.data() }));
     }
     res.json({ project: 'califnco-6e126', usingFirestore: db.usingFirestore(), collections: out });
