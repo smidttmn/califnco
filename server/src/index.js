@@ -49,6 +49,20 @@ app.get('/api/admin/firestore-dump', auth, async (req, res) => {
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
+// Reverse geocode proxy (OpenStreetMap Nominatim) — the browser calls THIS
+// same-origin endpoint instead of nominatim directly (direct calls get aborted
+// by UA/CORS policies). Keeps the map address autofill reliable.
+app.get('/api/geo/reverse', async (req, res) => {
+  try {
+    const { lat, lon } = req.query;
+    if (!lat || !lon) return res.status(400).json({ error: 'lat/lon required' });
+    const r = await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='
+      + encodeURIComponent(lat) + '&lon=' + encodeURIComponent(lon),
+      { headers: { 'User-Agent': 'califnco-app/1.0 (delivery address picker)' } });
+    res.json(await r.json());
+  } catch (e) { res.status(502).json({ error: e.message }); }
+});
+
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/products', require('./routes/products'));
 app.use('/api/orders', require('./routes/orders'));

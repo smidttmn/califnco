@@ -35,7 +35,7 @@ th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--border);fo
 th{background:#EAF3F5;color:var(--muted);font-weight:600}
 tr:last-child td{border-bottom:none}
 .status{padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600}
-.pending{background:#FEF3C7;color:#92400E}.confirmed{background:#DBEA FE;color:#1E40AF}
+.pending{background:#FEF3C7;color:#92400E}.confirmed{background:#DBEAFE;color:#1E40AF}
 .shipped{background:#E0E7FF;color:#3730A3}.delivered{background:#DCFCE7;color:#166534}
 .cancelled{background:#FEE2E2;color:#991B1B}.approved{background:#DCFCE7;color:#166534}.rejected{background:#FEE2E2;color:#991B1B}
 .empty{padding:40px;text-align:center;color:var(--muted)}
@@ -74,7 +74,7 @@ tr:last-child td{border-bottom:none}
 </div>
 
 <script>
-const API = 'https://califnco.faceartstore.com/api';
+const API = location.hostname.endsWith('vercel.app') ? 'https://califnco.faceartstore.com/api' : '/api';
 let TOKEN = localStorage.getItem('admin_token') || '';
 let USER = null;
 
