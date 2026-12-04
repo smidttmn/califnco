@@ -245,7 +245,7 @@ async function initMap() {
   const marker = L.marker([19.076, 72.8777], { draggable: true }).addTo(map);
   const onMove = async (latlng) => {
     try {
-      const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latlng.lat}&lon=${latlng.lng}`, { headers: { 'Accept-Language': I18N.locale } });
+      const r = await fetch(`/api/geo/reverse?lat=${latlng.lat}&lon=${latlng.lng}&accept-language=${I18N.locale}`);
       const j = await r.json();
       const el = document.getElementById('address'); if (j && j.display_name && el) el.value = j.display_name;
       const c = document.getElementById('city'); if (j && j.address && c) c.value = j.address.city || j.address.town || j.address.state || c.value;
