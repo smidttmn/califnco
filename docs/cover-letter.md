@@ -52,6 +52,19 @@
 - **Адрес доставки / карты** — при оформлении заказа и в профиле адрес сопровождается
   интерактивной картой на **OpenStreetMap** (открытые данные, без API-ключа).
 
+**Живое тестирование (3 роли):**
+
+Ссылка: **https://califnco.faceartstore.com/**
+
+| Роль | Где входить | Логин | Пароль |
+|------|------------|-------|--------|
+| Покупатель (Customer) | https://califnco.faceartstore.com/app/ → «Log in» | demo.customer@califnco.com | demo1234 |
+| Дилер (Dealer) | https://califnco.faceartstore.com/app/ → «Log in» (видны оптовые цены) | demo.dealer@califnco.com | demo1234 |
+| Админ (Admin) | https://califnco.faceartstore.com/app/#/admin | demo.admin@califnco.com | demo1234 |
+
+Админка также доступна отдельно: https://califnco-admin2.vercel.app (те же
+учётные данные администратора).
+
 **Ссылки:**
 - Android APK: http://califnco.faceartstore.com/downloads/Califnco.apk
 - Приложение (веб): http://califnco.faceartstore.com/app/
@@ -114,6 +127,19 @@ the "Califnco" water e-commerce platform, built entirely on free tools (₹0).
   run in free-tier logging mode without keys (persisted to the database).
 - **Delivery address / maps** — the checkout and profile show the delivery address
   alongside an interactive **OpenStreetMap** map (open-source, no API key).
+
+**Live testing (3 roles):**
+
+Link: **https://califnco.faceartstore.com/**
+
+| Role | Where to log in | Login | Password |
+|------|----------------|-------|----------|
+| Customer | https://califnco.faceartstore.com/app/ → "Log in" | demo.customer@califnco.com | demo1234 |
+| Dealer | https://califnco.faceartstore.com/app/ → "Log in" (wholesale prices visible) | demo.dealer@califnco.com | demo1234 |
+| Admin | https://califnco.faceartstore.com/app/#/admin | demo.admin@califnco.com | demo1234 |
+
+Admin panel is also available standalone: https://califnco-admin2.vercel.app
+(same admin credentials).
 
 **Links:**
 - Android APK: http://califnco.faceartstore.com/downloads/Califnco.apk

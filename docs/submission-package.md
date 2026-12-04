@@ -20,6 +20,8 @@
 **Логин для демо:**
 - Admin: `demo.admin@califnco.com` / `demo1234`
 - Customer: `demo.customer@califnco.com` / `demo1234`
+- Dealer: `demo.dealer@califnco.com` / `demo1234`
+- Живой стенд для тестирования: https://califnco.faceartstore.com/ (Customer/Dealer: `/app/`, Admin: `/app/#/admin`)
 
 ---
 
