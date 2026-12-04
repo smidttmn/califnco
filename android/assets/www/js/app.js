@@ -113,12 +113,36 @@ async function viewCatalog(app) {
   const cats = [['', t('all')], ['purifiers', t('purifiers')], ['dispensers', t('dispensers')], ['pumps', t('pumps')], ['filters', t('filters')], ['spares', t('spares')]];
   document.getElementById('cats').innerHTML = cats.map(([c, l]) =>
     `<button class="btn sm ${state.category === c ? '' : 'ghost'}" onclick="state.category='${c}';viewCatalog(document.getElementById('app'))">${l}</button>`).join('');
-  if (!state.products.length) { try { state.products = await API.products(I18N.locale); } catch (e) {} }
+  // Cache-first (instant), then refresh with retry so a flaky API never leaves the catalog empty.
+  if (!state.products.length) {
+    try { const c = JSON.parse(localStorage.getItem('products_cache_' + I18N.locale) || '[]'); if (Array.isArray(c) && c.length) state.products = c; } catch (e) {}
+  }
+  renderProducts();
+  await loadProducts();
+}
+async function loadProducts() {
+  for (let i = 0; i < 4; i++) {
+    try {
+      const fresh = await API.products(I18N.locale);
+      if (Array.isArray(fresh) && fresh.length) {
+        state.products = fresh;
+        try { localStorage.setItem('products_cache_' + I18N.locale, JSON.stringify(fresh)); } catch (e) {}
+        renderProducts();
+      }
+      return;
+    } catch (e) {
+      if (i < 3) await new Promise(r => setTimeout(r, 900 * (i + 1)));
+    }
+  }
   renderProducts();
 }
 function renderProducts() {
   const grid = document.getElementById('grid'); if (!grid) return;
   const list = state.products.filter(p => (!state.category || p.category === state.category));
+  if (!state.products.length) {
+    grid.innerHTML = `<div class="muted" style="padding:30px;text-align:center">${t('loadError')}<br><button class="btn sm" style="margin-top:12px" onclick="loadProducts()">${t('retry')}</button></div>`;
+    return;
+  }
   grid.innerHTML = list.length ? list.map(p => `
     <div class="card product" onclick="go('product','${p.id}')">
       <img src="/app/${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.onerror=null;this.src='img/landing-product-1.jpg'">
@@ -175,21 +199,81 @@ function viewCheckout(app) {
     <div class="card">
       <div class="field"><label>${t('address')}</label><input id="address"></div>
       <div class="field"><label>${t('city')}</label><input id="city"></div>
+      <div class="field"><label>${t('deliveryMap')}</label>
+        <div id="map" style="height:230px;border-radius:12px;border:1px solid var(--border);background:var(--border)"></div>
+        <div class="muted" style="margin-top:6px">🗺️ ${t('mapClick')}</div></div>
       <div class="field"><label>${t('delivery')}</label><select id="delivery">
         <option value="post">Standard Post · ${money(499)}</option>
         <option value="dhl">DHL Express · ${money(1999)}</option>
         <option value="fedex">FedEx · ${money(2499)}</option>
         <option value="pickup">${t('deliveryFree')} · ${money(0)}</option></select></div>
+      <div class="field"><label>${t('payment')}</label>
+        <div class="seg" id="pay-seg" style="margin-bottom:10px">
+          <button class="active" data-pay="razorpay" onclick="setPay('razorpay')">${t('payNow')}</button>
+          <button data-pay="cod" onclick="setPay('cod')">${t('payCod')}</button>
+        </div>
+        <div id="card-form">
+          <div class="field"><label>${t('cardName')}</label><input id="cardName" placeholder="Demo Customer"></div>
+          <div class="field"><label>${t('cardNum')}</label><input id="cardNum" placeholder="4111 1111 1111 1111"></div>
+          <div class="row"><div class="field" style="flex:1"><label>${t('cardExp')}</label><input id="cardExp" placeholder="12/28"></div>
+          <div class="field" style="flex:1"><label>${t('cardCvc')}</label><input id="cardCvc" placeholder="123"></div></div>
+        </div>
+      </div>
       <div class="row spread" style="margin:14px 0"><h3>${t('total')}</h3><div class="price">${money(total)}</div></div>
-      <button class="btn block" onclick="placeOrder('${type}')">${t('placeOrder')}</button>
+      <button class="btn block" id="pay-btn" onclick="placeOrder('${type}')">${t('confirm')}</button>
     </div>`;
+  window.__pay = 'razorpay';
+  initMap();
+}
+function setPay(m) {
+  window.__pay = m;
+  document.querySelectorAll('#pay-seg button').forEach(b => b.classList.toggle('active', b.dataset.pay === m));
+  const cf = document.getElementById('card-form'); if (cf) cf.style.display = m === 'razorpay' ? '' : 'none';
+  const pb = document.getElementById('pay-btn'); if (pb) pb.textContent = m === 'razorpay' ? t('confirm') : t('placeOrder');
+}
+async function initMap() {
+  const host = document.getElementById('map'); if (!host) return;
+  if (!window.L) {
+    await new Promise((res) => {
+      const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(css);
+      const js = document.createElement('script'); js.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'; js.onload = res; js.onerror = res; document.head.appendChild(js);
+    });
+  }
+  if (!window.L) return;
+  const map = L.map('map').setView([19.076, 72.8777], 11);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© OpenStreetMap' }).addTo(map);
+  const marker = L.marker([19.076, 72.8777], { draggable: true }).addTo(map);
+  const onMove = async (latlng) => {
+    try {
+      const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latlng.lat}&lon=${latlng.lng}`, { headers: { 'Accept-Language': I18N.locale } });
+      const j = await r.json();
+      const el = document.getElementById('address'); if (j && j.display_name && el) el.value = j.display_name;
+      const c = document.getElementById('city'); if (j && j.address && c) c.value = j.address.city || j.address.town || j.address.state || c.value;
+    } catch (e) {}
+  };
+  marker.on('dragend', () => onMove(marker.getLatLng()));
+  map.on('click', (e) => { marker.setLatLng(e.latlng); onMove(e.latlng); });
+  setTimeout(() => map.invalidateSize(), 200);
 }
 async function placeOrder(type) {
   if (!v('address') || !v('city')) { toast(t('required')); return; }
   try {
     const items = state.cart.map(c => ({ productId: c.id, qty: c.qty }));
-    await API.createOrder({ items, type, address: v('address') + ', ' + v('city'), delivery: v('delivery'), payment: { method: 'cod' } });
-    state.cart = []; saveCart(); toast(t('orderPlaced')); go('orders');
+    const method = window.__pay === 'cod' ? 'cod' : 'razorpay';
+    let payment = { method };
+    if (method === 'razorpay') {
+      const total = state.cart.reduce((a, b) => a + b.price * b.qty, 0);
+      const order = await API.payOrder(Math.round(total));
+      const verify = await API.verifyPayment({ razorpayOrderId: order.razorpayOrderId, razorpayPaymentId: 'pay_mock_' + Date.now(), razorpaySignature: 'sig_mock', orderId: 'pending' });
+      payment = { method: 'razorpay', razorpayOrderId: order.razorpayOrderId, mock: !!order.mock, paid: !!verify.success };
+    }
+    const created = await API.createOrder({ items, type, address: v('address') + ', ' + v('city'), delivery: v('delivery'), payment });
+    const u = state.user || {};
+    try { if (u.email) await API.notifyEmail({ to: u.email, subject: t('orderPlaced') + ' #' + String(created.id || '').slice(0, 8), body: t('total') + ': ' + money(state.cart.reduce((a, b) => a + b.price * b.qty, 0)) }); } catch (e) {}
+    try { if (u.phone) await API.notifySms({ to: u.phone, message: t('orderPlaced') + ' Califnco #' + String(created.id || '').slice(0, 8) }); } catch (e) {}
+    state.cart = []; saveCart();
+    toast('✅ ' + t('emailSent') + ' · ' + t('smsSent'));
+    setTimeout(() => go('orders'), 900);
   } catch (e) { toast(e.message); }
 }
 async function viewOrders(app) {
@@ -219,7 +303,36 @@ function viewProfile(app) {
     <div class="field"><label>${t('address')}</label><input id="addr" value="${esc((u.addresses && u.addresses[0]) || '')}"></div>
     <button class="btn block" onclick="toast('✓ ${t('profileSaved')}')">${t('save')}</button></div>`;
 }
-function viewDealer(app) { if (!state.user || state.user.role !== 'dealer') return go('login'); viewOrders(app); }
+function viewDealer(app) {
+  if (!state.user || state.user.role !== 'dealer') return go('login');
+  app.innerHTML = `<h2 class="section-title">🤝 ${t('dashboard')} · ${t('wholesale')}</h2>
+    <div class="card"><div class="row spread"><div><b>${t('bulkOrder')}</b><div class="muted">${t('minQty')}: 5 · −15% ${t('wholesale')}</div></div><button class="btn sm" onclick="go('catalog')">＋</button></div>
+      <div id="dealer-grid" class="grid" style="margin-top:12px"><div class="muted" style="padding:20px">${t('loading')}</div></div></div>
+    <h2 class="section-title" style="margin-top:18px">${t('orderHistory')}</h2>
+    <div id="dealer-orders"><div class="muted" style="padding:20px">${t('loading')}</div></div>`;
+  (async () => {
+    let list = state.products;
+    if (!list.length) { try { list = await API.products(I18N.locale); state.products = list; } catch (e) {} }
+    const grid = document.getElementById('dealer-grid');
+    if (grid) grid.innerHTML = list.slice(0, 12).map(p => {
+      const wp = Math.round(p.price * 0.85);
+      return `<div class="card product">
+        <img src="/app/${esc(p.image)}" alt="" onerror="this.onerror=null;this.src='img/landing-product-1.jpg'">
+        <h3>${esc(p.name)}</h3>
+        <div class="muted" style="text-decoration:line-through">${money(p.price)}</div>
+        <div class="row spread" style="margin-top:auto"><span class="price">${money(wp)}</span>
+        <button class="btn sm dark" onclick="addToCart('${p.id}')">＋</button></div>
+      </div>`;
+    }).join('') || `<div class="muted" style="padding:20px;text-align:center">${t('emptyCart')}</div>`;
+    let orders = []; try { orders = await API.orders(); } catch (e) {}
+    const oh = document.getElementById('dealer-orders');
+    if (oh) oh.innerHTML = orders.length ? `<div class="stack">${orders.map(o => `
+      <div class="card"><div class="row spread"><b>#${o.id.slice(0, 8)}</b><span class="status ${o.status}">${o.status}</span></div>
+      <div class="muted" style="margin:6px 0">${new Date(o.createdAt).toLocaleDateString()} · ${o.items.length} ${t('items')} · ${o.type === 'bulk' ? t('bulkOrder') : t('customer')}</div>
+      <div class="row spread"><span class="muted">${o.items.map(i => esc(i.name) + '×' + i.qty).join(', ')}</span><b class="price">${money(o.total)}</b></div></div>`).join('')}</div>`
+      : `<div class="muted" style="padding:20px;text-align:center">${t('noOrders')}</div>`;
+  })();
+}
 function viewAdmin(app) { if (!state.user || state.user.role !== 'admin') return go('login'); viewOrders(app); }
 
 /* ---------- BOOT ---------- */

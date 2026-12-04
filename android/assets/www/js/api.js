@@ -49,4 +49,7 @@ const API = {
   payOrder: (amount) => api('/payments/order', { method: 'POST', body: { amount } }),
   verifyPayment: (d) => api('/payments/verify', { method: 'POST', body: d }),
   notifyEmail: (d) => api('/notifications/email', { method: 'POST', body: d }),
+  notifySms: (d) => api('/notifications/sms', { method: 'POST', body: d }),
+  notifyPush: (d) => api('/notifications/push', { method: 'POST', body: d }),
+  notificationLog: (all) => api('/notifications/log' + (all ? '?all=1' : '')),
 };
